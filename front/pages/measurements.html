@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>История замеров — VYRA</title>
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../src/styles/base.css" />
+    <link rel="stylesheet" href="../src/styles/pages/glass-shell.css" />
+    <link rel="stylesheet" href="../src/styles/pages/stats.css" />
+    <link rel="stylesheet" href="../src/styles/pages/progress.css" />
+  </head>
+  <body>
+    <div class="stats-page glass-shell app-container">
+      <aside class="sidebar" aria-label="Боковое меню">
+        <div class="sidebar__brand">
+          <h2 data-chrome="brand"></h2>
+          <span>ЛИЧНЫЙ КАБИНЕТ</span>
+        </div>
+        <nav class="sidebar__nav" aria-label="Основные разделы">
+          <a href="home.html" class="sidebar__link" data-target="home">Главная</a>
+          <a href="workout.html" class="sidebar__link" data-target="workouts">Тренировки</a>
+          <a href="progress.html" class="sidebar__link" data-target="progress">Прогресс</a>
+          <a href="study.html" class="sidebar__link" data-target="study">Спорт и учёба</a>
+          <a href="profile.html" class="sidebar__link" data-target="profile">Профиль</a>
+        </nav>
+        <div class="sidebar__user">
+          <span class="sidebar__user-name" data-chrome="name"></span>
+          <span class="sidebar__user-status" data-chrome="role">Участник исследования</span>
+        </div>
+      </aside>
+
+      <div class="stats-content">
+        <header class="glass-topbar">
+          <span class="glass-topbar__brand" data-chrome="brand"></span>
+          <span class="glass-topbar__crumb" data-chrome="crumb"></span>
+          <span class="glass-topbar__demo glass-topbar__demo--m" data-chrome="demo-m" hidden>Демо</span>
+          <span class="glass-topbar__demo glass-topbar__demo--d" data-chrome="demo-d" hidden></span>
+        </header>
+
+        <main id="stats-main" class="stats-main">
+          <div class="stats-intro">
+            <a class="stats-link" href="progress.html">← Прогресс</a>
+            <h1>История замеров</h1>
+            <p class="stats-muted">Все записи от новых к старым, в сантиметрах</p>
+          </div>
+          <div id="meas-state"></div>
+          <ul id="meas-list" class="progress-list" hidden></ul>
+          <button id="meas-more" class="btn--secondary" type="button" hidden>Показать ещё</button>
+        </main>
+
+        <nav class="nav-mobile" aria-label="Основные разделы">
+          <a href="home.html" class="nav-mobile__item" data-target="home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z" /><path d="M9 20v-6h6v6" /></svg><span>Главная</span>
+          </a>
+          <a href="workout.html" class="nav-mobile__item" data-target="workouts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M10 5h9v9" /></svg><span>Тренировки</span>
+          </a>
+          <a href="progress.html" class="nav-mobile__item" data-target="progress">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M10 5v14M15 5v14M20 5v14" /></svg><span>Прогресс</span>
+          </a>
+          <a href="study.html" class="nav-mobile__item" data-target="study">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg><span>Учёба</span>
+          </a>
+          <a href="profile.html" class="nav-mobile__item" data-target="profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-7 15-7 16 0" /></svg><span>Профиль</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+    <script type="module" src="../src/js/pages/measurements.js"></script>
+  </body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Твой ритм — VYRA</title>
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../src/styles/base.css" />
+    <link rel="stylesheet" href="../src/styles/pages/glass-shell.css" />
+    <link rel="stylesheet" href="../src/styles/pages/stats.css" />
+  </head>
+  <body>
+    <div class="stats-page glass-shell app-container">
+      <aside class="sidebar" aria-label="Боковое меню">
+        <div class="sidebar__brand">
+          <h2 data-chrome="brand"></h2>
+          <span>ЛИЧНЫЙ КАБИНЕТ</span>
+        </div>
+        <nav class="sidebar__nav" aria-label="Основные разделы">
+          <a href="home.html" class="sidebar__link" data-target="home">Главная</a>
+          <a href="workout.html" class="sidebar__link" data-target="workouts">Тренировки</a>
+          <a href="progress.html" class="sidebar__link" data-target="progress">Прогресс</a>
+          <a href="study.html" class="sidebar__link" data-target="study">Спорт и учёба</a>
+          <a href="profile.html" class="sidebar__link" data-target="profile">Профиль</a>
+        </nav>
+        <div class="sidebar__user">
+          <span class="sidebar__user-name" data-chrome="name"></span>
+          <span class="sidebar__user-status" data-chrome="role">Участник исследования</span>
+        </div>
+      </aside>
+
+      <div class="stats-content">
+        <header class="glass-topbar">
+          <span class="glass-topbar__brand" data-chrome="brand"></span>
+          <span class="glass-topbar__crumb" data-chrome="crumb"></span>
+          <span class="glass-topbar__demo glass-topbar__demo--m" data-chrome="demo-m" hidden>Демо</span>
+          <span class="glass-topbar__demo glass-topbar__demo--d" data-chrome="demo-d" hidden></span>
+        </header>
+
+        <main id="stats-main" class="stats-main">
+          <div class="stats-intro">
+            <h1>Твой ритм</h1>
+            <p id="stats-subtitle" class="stats-muted"></p>
+          </div>
+
+          <div class="stats-toolbar">
+            <div class="stats-modes glass-switch" role="group" aria-label="Режим периода">
+              <button id="mode-week" class="stats-mode glass-switch__item" type="button" data-mode="week" aria-pressed="true">Неделя</button>
+              <button id="mode-month" class="stats-mode glass-switch__item" type="button" data-mode="month" aria-pressed="false">Месяц</button>
+            </div>
+            <div class="stats-period">
+              <label class="visually-hidden" for="period-select">Период</label>
+              <select id="period-select" class="stats-period__select"></select>
+              <span class="stats-period__chevron" aria-hidden="true">⌄</span>
+            </div>
+          </div>
+
+          <div id="stats-state"></div>
+
+          <div id="stats-content" class="stats-grid" hidden>
+            <section class="glass-card stats-chart" aria-labelledby="activity-title">
+              <h2 id="activity-title">Физическая активность</h2>
+              <p id="activity-caption" class="stats-muted"></p>
+              <div id="activity-error"></div>
+              <div id="activity-wrap" class="stats-chart__wrap"></div>
+            </section>
+
+            <section class="glass-card stats-chart" aria-labelledby="sleep-title">
+              <h2 id="sleep-title">Продолжительность сна</h2>
+              <p id="sleep-caption" class="stats-muted"></p>
+              <div id="sleep-error"></div>
+              <div id="sleep-wrap" class="stats-chart__wrap"></div>
+            </section>
+
+            <section class="glass-card stats-tests" aria-labelledby="tests-title">
+              <h2 id="tests-title">Результаты тестов</h2>
+              <div id="tests-error"></div>
+              <p id="tests-text" class="stats-muted"></p>
+            </section>
+          </div>
+        </main>
+
+        <nav class="nav-mobile" aria-label="Основные разделы">
+          <a href="home.html" class="nav-mobile__item" data-target="home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z" /><path d="M9 20v-6h6v6" /></svg><span>Главная</span>
+          </a>
+          <a href="workout.html" class="nav-mobile__item" data-target="workouts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M10 5h9v9" /></svg><span>Тренировки</span>
+          </a>
+          <a href="progress.html" class="nav-mobile__item" data-target="progress">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M10 5v14M15 5v14M20 5v14" /></svg><span>Прогресс</span>
+          </a>
+          <a href="study.html" class="nav-mobile__item" data-target="study">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg><span>Учёба</span>
+          </a>
+          <a href="profile.html" class="nav-mobile__item" data-target="profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-7 15-7 16 0" /></svg><span>Профиль</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+    <script type="module" src="../src/js/pages/stats.js"></script>
+  </body>
+</html>

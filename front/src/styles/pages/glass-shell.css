@@ -1,0 +1,142 @@
+/* Dev 4 · оболочка Blue Glass по макетам Figma: плавающий сайдбар, верхняя строка, текстовые переключатели.
+   Действует только на страницах с классом .glass-shell, чтобы не менять экраны других разработчиков. */
+
+.glass-shell .glass-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-4) 0;
+}
+.glass-topbar__brand {
+    color: var(--color-secondary);
+}
+.glass-topbar__crumb,
+.glass-topbar__demo--d {
+    display: none;
+}
+.glass-topbar__demo--m {
+    color: var(--color-text);
+    font-weight: 700;
+}
+.glass-topbar__demo--d {
+    color: var(--color-secondary);
+    font-size: var(--text-caption);
+}
+.glass-topbar__crumb {
+    color: var(--color-text-muted);
+    font-size: var(--text-caption);
+}
+.glass-topbar [hidden] {
+    display: none;
+}
+
+/* Текстовые переключатели «Вес · Измерения», «Неделя · Месяц» и ссылка справа */
+.glass-switch {
+    display: inline-flex;
+    align-items: center;
+}
+.glass-switch__item {
+    min-height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--color-text-muted);
+    font: inherit;
+    cursor: pointer;
+}
+.glass-switch__item + .glass-switch__item::before {
+    content: '·';
+    display: inline-block;
+    margin: 0 var(--space-3);
+    color: var(--color-text-muted);
+}
+.glass-switch__item[aria-selected='true'],
+.glass-switch__item[aria-pressed='true'] {
+    color: var(--color-text);
+    font-weight: 600;
+}
+.glass-switch__link {
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .glass-shell {
+        padding: var(--space-4);
+        gap: var(--space-4);
+    }
+    .glass-shell .sidebar {
+        width: 220px;
+        height: calc(100vh - var(--space-5) - var(--space-5));
+        border: 1px solid var(--color-line);
+        border-radius: 32px;
+        background: var(--glass-fill), var(--glass-shade);
+        padding: var(--space-5) var(--space-4);
+    }
+    .glass-shell .sidebar__brand h2 {
+        font-size: 28px;
+        line-height: 1.15;
+        max-width: 6ch;
+        margin-bottom: var(--space-3);
+    }
+    .glass-shell .sidebar__nav {
+        flex: none;
+        margin-top: var(--space-4);
+        gap: var(--space-2);
+    }
+    .glass-shell .sidebar__link {
+        padding: var(--space-3) var(--space-3);
+        border: 1px solid transparent;
+        font-weight: 600;
+    }
+    .glass-shell .sidebar__link:hover {
+        background: transparent;
+    }
+    .glass-shell .sidebar__link--active {
+        background: var(--glass-fill);
+        border-color: var(--color-line);
+        color: var(--color-accent);
+    }
+    .glass-shell .sidebar__user {
+        margin-top: var(--space-4);
+        border-top: 0;
+        padding: 0 var(--space-3);
+        display: flex;
+        flex-direction: column;
+    }
+    .glass-shell .glass-topbar {
+        padding: var(--space-2) var(--space-6) 0;
+    }
+    .glass-topbar__brand,
+    .glass-topbar__demo--m {
+        display: none;
+    }
+    .glass-topbar__crumb,
+    .glass-topbar__demo--d {
+        display: inline;
+    }
+}
+
+@media (min-width: 1024px) {
+    /* Верхняя строка и контент в одном столбце: края заголовка и «Личный кабинет /» совпадают */
+    .glass-shell .glass-topbar {
+        max-width: 1120px;
+        margin-inline: auto;
+        width: 100%;
+        box-sizing: border-box;
+        padding-inline: var(--space-6);
+    }
+    .glass-shell h1 {
+        font-size: var(--text-h1-desktop);
+    }
+    .glass-shell .progress-subtitle,
+    .glass-shell .home-intro .home-muted,
+    .glass-shell .stats-intro .stats-muted {
+        font-size: var(--text-body);
+    }
+}

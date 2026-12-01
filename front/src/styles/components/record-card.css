@@ -1,0 +1,11 @@
+/* Dev 2 owns reusable record-card. Dev 4 can import this stylesheet and module. */
+.record-card { padding: var(--space-3) var(--space-4); }
+.record-card__title { font-size: var(--text-body); font-weight: 600; }
+.record-card__details, .record-card__date { margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-caption); }
+.record-card__delete {
+  color: var(--color-secondary);
+  font-size: var(--text-caption);
+  padding: var(--space-2) 0;
+  min-height: 44px;
+  text-align: left;
+}

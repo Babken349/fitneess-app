@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Панель исследователя — VYRA</title>
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../src/styles/base.css" />
+    <link rel="stylesheet" href="../src/styles/pages/glass-shell.css" />
+    <link rel="stylesheet" href="../src/styles/pages/admin.css" />
+  </head>
+  <body>
+    <div class="admin-page glass-shell app-container">
+      <aside class="sidebar admin-sidebar" aria-label="Меню панели исследователя">
+        <div class="sidebar__brand">
+          <h2 id="admin-brand"></h2>
+          <span>ИССЛЕДОВАНИЕ</span>
+        </div>
+        <nav id="admin-menu" class="sidebar__nav" aria-label="Разделы панели"></nav>
+        <div class="sidebar__user">
+          <a class="admin-back" href="home.html">← В личный кабинет</a>
+        </div>
+      </aside>
+
+      <div class="admin-content">
+        <header class="admin-topbar">
+          <span class="admin-topbar__title">Панель исследователя</span>
+          <span id="admin-demo" class="admin-topbar__demo" hidden></span>
+        </header>
+
+        <p id="admin-narrow" class="admin-narrow glass-card" role="status">Панель исследователя доступна на компьютере</p>
+
+        <main id="admin-main" class="admin-main">
+          <div class="admin-intro">
+            <h1 id="admin-title">Обзор исследования</h1>
+            <div class="admin-intro__row">
+              <p id="admin-period" class="admin-muted"></p>
+              <a id="admin-export-link" class="admin-link" href="admin.html?page=export">Экспорт данных ↗</a>
+            </div>
+          </div>
+
+          <details class="admin-period" id="admin-period-details">
+            <summary>Изменить период</summary>
+          <form id="admin-period-form" class="admin-period-form" novalidate>
+            <div class="admin-field">
+              <label class="admin-field__label" for="admin-from">С</label>
+              <input id="admin-from" class="admin-field__input" type="date" name="from" aria-describedby="admin-period-error" />
+            </div>
+            <div class="admin-field">
+              <label class="admin-field__label" for="admin-to">По</label>
+              <input id="admin-to" class="admin-field__input" type="date" name="to" aria-describedby="admin-period-error" />
+            </div>
+            <button class="btn--secondary" type="submit">Применить</button>
+            <p id="admin-period-error" class="admin-error" aria-live="polite"></p>
+          </form>
+          </details>
+
+          <div id="admin-state"></div>
+          <div id="admin-view" class="admin-section"></div>
+        </main>
+      </div>
+    </div>
+    <script type="module" src="../src/js/pages/admin.js"></script>
+  </body>
+</html>

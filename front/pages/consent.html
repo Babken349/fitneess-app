@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Согласие — VYRA</title>
+    <link rel="stylesheet" href="../src/styles/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <main class="main-content" style="max-width: 600px; margin: 0 auto; padding-top: 40px;">
+            <h1>Согласие на участие</h1>
+            <div class="glass-card" style="margin-top: 24px; margin-bottom: 24px;">
+                <p class="text-muted" style="line-height: 1.6;">
+                    Текст согласия, версия 1.0 от 16 октября 2026.<br><br>
+                    Я добровольно соглашаюсь на участие в исследовании «Спорт и учёба». Я понимаю, что могу отозвать согласие в любой момент. Данные будут использоваться в анонимизированном виде для научных целей.
+                </p>
+            </div>
+            <div style="display: flex; gap: 16px;">
+                <button class="btn--primary" onclick="window.location.replace('home.html')">Согласен</button>
+                <button class="btn--secondary" id="btn-decline" type="button">Не согласен</button>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="../src/js/pages/consent.js"></script>
+</body>
+</html>

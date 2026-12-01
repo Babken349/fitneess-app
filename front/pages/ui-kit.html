@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI-Kit — VYRA</title>
+    <link rel="stylesheet" href="../src/styles/base.css">
+</head>
+<body>
+    <div class="app-container">
+        <main class="main-content">
+            <h1>UI-Kit проекта</h1>
+            <p class="text-muted"></p>
+            <br>
+
+            <h2>Кнопки</h2>
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <button class="btn--primary">Главная</button>
+                <button class="btn--secondary">Вторичная</button>
+                <button class="btn--text">Текстовая</button>
+            </div>
+
+            <h2>Поля ввода</h2>
+            <div class="field">
+                <label class="field__label">Логин</label>
+                <input type="text" class="field__input" placeholder="Введи логин">
+            </div>
+
+            <h2>Шкала 1–5</h2>
+            <fieldset class="scale" style="margin-bottom: 20px;">
+                <legend class="scale__legend">Оценка</legend>
+                <div class="scale__option"><input type="radio" name="s" id="s1" class="scale__radio"><label for="s1" class="scale__label">1</label></div>
+                <div class="scale__option"><input type="radio" name="s" id="s2" class="scale__radio"><label for="s2" class="scale__label">2</label></div>
+                <div class="scale__option"><input type="radio" name="s" id="s3" class="scale__radio"><label for="s3" class="scale__label">3</label></div>
+                <div class="scale__option"><input type="radio" name="s" id="s4" class="scale__radio"><label for="s4" class="scale__label">4</label></div>
+                <div class="scale__option"><input type="radio" name="s" id="s5" class="scale__radio"><label for="s5" class="scale__label">5</label></div>
+            </fieldset>
+
+            <h2>Стеклянная карточка</h2>
+            <div class="glass-card" style="margin-bottom: 20px;">
+                <h2 class="card__title">Заголовок карточки</h2>
+                <p class="text-muted">Текст внутри карточки.</p>
+            </div>
+
+            <h2>Уведомления</h2>
+            <button class="btn--secondary" id="test-toast">Показать уведомление</button>
+        </main>
+    </div>
+    
+    <!-- Подключаем скрипт для теста тостов -->
+    <script type="module">
+        import { showToast } from '../src/js/components/toast.js';
+        document.getElementById('test-toast').addEventListener('click', () => {
+            showToast('Занятие сохранено', 'success');
+        });
+    </script>
+</body>
+</html>

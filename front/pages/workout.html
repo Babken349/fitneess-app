@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Тренировки — VYRA</title>
+        <link rel="stylesheet" href="../src/styles/tokens.css" />
+        <link rel="stylesheet" href="../src/styles/base.css" />
+        <link rel="stylesheet" href="../src/styles/pages/workout.css" />
+    </head>
+    <body>
+        <div class="workout-page app-container">
+            <!-- Временная статическая навигация Dev 3: текущий shell.js только подсвечивает
+                 активный пункт. TODO Dev 1: заменить на mountShell({ active: 'workouts' }). -->
+            <aside class="sidebar workout-sidebar" aria-label="Боковое меню">
+                <div class="sidebar__brand">
+                    <h2 id="workout-sidebar-brand"></h2>
+                    <span>ЛИЧНЫЙ КАБИНЕТ</span>
+                </div>
+                <nav class="sidebar__nav" aria-label="Основные разделы">
+                    <a href="home.html" class="sidebar__link" data-target="home">Главная</a>
+                    <a
+                        href="workout.html"
+                        class="sidebar__link"
+                        data-target="workouts"
+                        aria-current="page"
+                        >Тренировки</a
+                    >
+                    <a href="progress.html" class="sidebar__link" data-target="progress"
+                        >Прогресс</a
+                    >
+                    <a href="study.html" class="sidebar__link" data-target="study">Спорт и учёба</a>
+                    <a href="profile.html" class="sidebar__link" data-target="profile">Профиль</a>
+                </nav>
+                <div class="sidebar__user">
+                    <div id="workout-user-name" class="sidebar__user-name"></div>
+                    <div class="sidebar__user-status">Участник исследования</div>
+                </div>
+            </aside>
+
+            <div class="workout-content">
+                <header class="workout-topbar">
+                    <!-- Mobile: название раздела слева. Desktop: хлебные крошки (ТЗ 1) -->
+                    <span id="workout-brand" class="workout-topbar__brand"></span>
+                    <nav class="workout-breadcrumbs" aria-label="Хлебные крошки">
+                        <a href="home.html">Главная</a>
+                        <span aria-hidden="true">/</span>
+                        <span aria-current="page">Тренировки</span>
+                    </nav>
+                    <div class="workout-topbar__right">
+                        <span id="workout-date" class="workout-topbar__date"></span>
+                        <span
+                            id="workout-demo-short"
+                            class="workout-topbar__demo workout-topbar__demo--short"
+                            hidden
+                            >Демо</span
+                        >
+                        <span
+                            id="workout-demo-long"
+                            class="workout-topbar__demo workout-topbar__demo--long"
+                            hidden
+                            >Демо-данные</span
+                        >
+                    </div>
+                </header>
+
+                <main id="workout-main" class="workout-main" aria-busy="true">
+                    <!-- Загрузка, пусто и ошибка рисуются сюда (ТЗ 6.1) -->
+                    <div id="workout-boot" class="workout-boot" aria-live="polite"></div>
+
+                    <!-- Экран выбора тренировки [НЕТ МАКЕТА], собран из UI-kit -->
+                    <section
+                        id="view-start"
+                        class="workout-view"
+                        hidden
+                        aria-labelledby="start-title"
+                    >
+                        <div class="workout-intro">
+                            <h1 id="start-title">Тренировки</h1>
+                            <p class="workout-subtitle">
+                                Выбери день программы или начни свободную тренировку
+                            </p>
+                        </div>
+
+                        <div class="workout-columns">
+                            <div class="workout-main-column">
+                                <section
+                                    class="glass-card workout-card"
+                                    aria-labelledby="start-program-title"
+                                >
+                                    <h2 id="start-program-title" class="workout-card__title">
+                                        По программе
+                                    </h2>
+                                    <div class="field">
+                                        <label class="field__label" for="start-program"
+                                            >Программа</label
+                                        >
+                                        <select id="start-program" class="field__input"></select>
+                                    </div>
+                                    <div class="field">
+                                        <label class="field__label" for="start-day"
+                                            >День программы</label
+                                        >
+                                        <select
+                                            id="start-day"
+                                            class="field__input"
+                                            aria-describedby="start-error"
+                                        ></select>
+                                    </div>
+                                    <p
+                                        id="start-error"
+                                        class="workout-field-error"
+                                        aria-live="polite"
+                                    ></p>
+                                    <button
+                                        id="start-program-button"
+                                        class="btn--primary workout-card__action"
+                                        type="button"
+                                    >
+                                        Начать тренировку
+                                    </button>
+                                </section>
+
+                                <section
+                                    class="glass-card workout-card"
+                                    aria-labelledby="start-free-title"
+                                >
+                                    <h2 id="start-free-title" class="workout-card__title">
+                                        Свободная тренировка
+                                    </h2>
+                                    <p class="workout-card__text">
+                                        Без программы: упражнения добавляешь по ходу.
+                                    </p>
+                                    <button
+                                        id="start-free-button"
+                                        class="btn--secondary workout-card__action"
+                                        type="button"
+                                    >
+                                        Начать свободную тренировку
+                                    </button>
+                                </section>
+                            </div>
+
+                            <div class="workout-side-column">
+                                <section
+                                    class="glass-card workout-card"
+                                    aria-labelledby="history-title"
+                                >
+                                    <h2 id="history-title" class="workout-card__eyebrow">
+                                        ПОСЛЕДНИЕ ТРЕНИРОВКИ
+                                    </h2>
+                                    <div
+                                        id="history-list"
+                                        class="workout-history"
+                                        aria-live="polite"
+                                    ></div>
+                                </section>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- C6 Активная тренировка -->
+                    <section
+                        id="view-active"
+                        class="workout-view"
+                        hidden
+                        aria-labelledby="workout-title"
+                    >
+                        <div class="workout-intro">
+                            <h1 id="workout-title">Тренировка</h1>
+                            <p id="workout-progress" class="workout-subtitle"></p>
+                        </div>
+
+                        <div class="workout-columns">
+                            <div class="workout-main-column">
+                                <section
+                                    class="glass-card workout-exercise"
+                                    aria-labelledby="exercise-name"
+                                >
+                                    <p id="exercise-label" class="workout-exercise__label"></p>
+                                    <h2 id="exercise-name" class="workout-exercise__name"></h2>
+                                    <p id="exercise-target" class="workout-exercise__target"></p>
+
+                                    <table class="sets-table">
+                                        <caption class="workout-visually-hidden">
+                                            Подходы текущего упражнения: номер, повторы и вес
+                                        </caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Подход</th>
+                                                <th scope="col">Повторы</th>
+                                                <th scope="col">Вес, кг</th>
+                                                <th scope="col" class="workout-visually-hidden">
+                                                    Действия
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="sets-body"></tbody>
+                                    </table>
+
+                                    <p
+                                        id="set-reps-error"
+                                        class="workout-field-error"
+                                        aria-live="polite"
+                                    ></p>
+                                    <p
+                                        id="set-weight-error"
+                                        class="workout-field-error"
+                                        aria-live="polite"
+                                    ></p>
+                                    <p
+                                        id="set-status"
+                                        class="workout-form-status"
+                                        role="status"
+                                        aria-live="polite"
+                                    ></p>
+
+                                    <div class="workout-actions">
+                                        <button id="mark-set" class="btn--primary" type="button">
+                                            Отметить подход
+                                        </button>
+                                        <button
+                                            id="next-exercise"
+                                            class="btn--secondary"
+                                            type="button"
+                                        >
+                                            Следующее упражнение
+                                        </button>
+                                        <button
+                                            id="finish-workout"
+                                            class="btn--text workout-actions__text"
+                                            type="button"
+                                        >
+                                            Завершить тренировку
+                                        </button>
+                                    </div>
+
+                                    <div
+                                        id="finish-confirm"
+                                        class="workout-confirm"
+                                        role="group"
+                                        aria-labelledby="finish-confirm-title"
+                                        hidden
+                                    >
+                                        <p id="finish-confirm-title" class="workout-confirm__title">
+                                            Завершить тренировку?
+                                        </p>
+                                        <div class="workout-confirm__actions">
+                                            <button
+                                                id="finish-yes"
+                                                class="btn--primary"
+                                                type="button"
+                                            >
+                                                Завершить
+                                            </button>
+                                            <button
+                                                id="finish-no"
+                                                class="btn--secondary"
+                                                type="button"
+                                            >
+                                                Продолжить
+                                            </button>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <!-- Свободная тренировка [НЕТ МАКЕТА]: упражнения добавляются по ходу -->
+                                <section
+                                    id="free-add"
+                                    class="glass-card workout-card"
+                                    hidden
+                                    aria-labelledby="free-add-title"
+                                >
+                                    <h2 id="free-add-title" class="workout-card__title">
+                                        Добавить упражнение
+                                    </h2>
+                                    <div class="field">
+                                        <label class="field__label" for="free-exercise"
+                                            >Упражнение</label
+                                        >
+                                        <select id="free-exercise" class="field__input"></select>
+                                    </div>
+                                    <button
+                                        id="free-add-button"
+                                        class="btn--secondary workout-card__action"
+                                        type="button"
+                                    >
+                                        Добавить упражнение
+                                    </button>
+                                </section>
+                            </div>
+
+                            <div class="workout-side-column">
+                                <section
+                                    class="glass-card workout-hint"
+                                    aria-labelledby="hint-title"
+                                >
+                                    <h2 id="hint-title" class="workout-card__title">
+                                        Ввод без лишних переходов
+                                    </h2>
+                                    <p class="workout-card__text">
+                                        Повторы и вес редактируются прямо в строке подхода.
+                                    </p>
+                                </section>
+
+                                <section
+                                    class="glass-card workout-day-card"
+                                    aria-labelledby="day-card-title"
+                                >
+                                    <h2 id="day-card-title" class="workout-card__eyebrow">
+                                        Тренировочный день
+                                    </h2>
+                                    <ul id="day-list" class="workout-day-list"></ul>
+                                </section>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Итог тренировки [НЕТ МАКЕТА]: без оценок и сравнений (ТЗ 11.2) -->
+                    <section
+                        id="view-summary"
+                        class="workout-view"
+                        hidden
+                        aria-labelledby="summary-title"
+                    >
+                        <div class="workout-intro">
+                            <h1 id="summary-title">Тренировка завершена</h1>
+                            <p id="summary-subtitle" class="workout-subtitle"></p>
+                        </div>
+                        <section class="glass-card workout-card">
+                            <dl class="workout-summary">
+                                <div class="workout-summary__item">
+                                    <dt class="workout-summary__label">Упражнения</dt>
+                                    <dd id="summary-exercises" class="workout-summary__value">—</dd>
+                                </div>
+                                <div class="workout-summary__item">
+                                    <dt class="workout-summary__label">Подходы</dt>
+                                    <dd id="summary-sets" class="workout-summary__value">—</dd>
+                                </div>
+                                <div class="workout-summary__item">
+                                    <dt class="workout-summary__label">Длительность</dt>
+                                    <dd id="summary-duration" class="workout-summary__value">—</dd>
+                                </div>
+                            </dl>
+                            <div class="workout-actions">
+                                <a href="progress.html" class="btn--primary workout-summary__link"
+                                    >К прогрессу</a
+                                >
+                                <button id="summary-new" class="btn--secondary" type="button">
+                                    Новая тренировка
+                                </button>
+                            </div>
+                        </section>
+                    </section>
+                </main>
+
+                <nav class="nav-mobile workout-bottom-nav" aria-label="Основные разделы">
+                    <a href="home.html" class="nav-mobile__item" data-target="home">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m3 10 9-7 9 7v10H3z" />
+                            <path d="M9 20v-6h6v6" />
+                        </svg>
+                        <span>Главная</span>
+                    </a>
+                    <a
+                        href="workout.html"
+                        class="nav-mobile__item nav-mobile__item--active"
+                        data-target="workouts"
+                        aria-current="page"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 19 19 5M10 5h9v9" />
+                        </svg>
+                        <span>Тренировки</span>
+                    </a>
+                    <a href="progress.html" class="nav-mobile__item" data-target="progress">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 5v14M10 5v14M15 5v14M20 5v14" />
+                        </svg>
+                        <span>Прогресс</span>
+                    </a>
+                    <a href="study.html" class="nav-mobile__item" data-target="study">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <circle cx="12" cy="12" r="5" />
+                            <circle cx="12" cy="12" r="1" />
+                        </svg>
+                        <span>Учёба</span>
+                    </a>
+                    <a href="profile.html" class="nav-mobile__item" data-target="profile">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M4 21c1-7 15-7 16 0" />
+                        </svg>
+                        <span>Профиль</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+        <script type="module" src="../src/js/pages/workout.js"></script>
+    </body>
+</html>

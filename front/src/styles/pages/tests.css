@@ -1,0 +1,68 @@
+/* Dev 2 · Результаты тестов. Только токены VYRA, mobile-first. */
+.tests-main { max-width: 480px; }
+.tests-back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-2); font-size: var(--text-caption); }
+.tests-section-heading { font-size: var(--text-card-title); margin: 0 0 var(--space-3); }
+.tests-columns, #tests-form, .tests-history-column, .tests-history-list { display: grid; gap: var(--space-3); }
+.tests-columns { margin-top: var(--space-5); }
+.tests-history-column { margin-top: var(--space-5); align-content: start; }
+.tests-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  margin: 0;
+  min-height: 78px;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  padding: var(--space-3) var(--space-4);
+}
+.tests-field__label { font-size: var(--text-caption); color: var(--color-text-muted); }
+.tests-field input, .tests-field textarea {
+  border: none;
+  padding: var(--space-1) 0;
+  color: var(--color-text);
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  outline: none;
+  border-radius: 0;
+}
+.tests-field textarea { resize: vertical; min-height: 32px; }
+.tests-field input::placeholder, .tests-field textarea::placeholder { color: var(--color-text-muted); }
+.tests-field :is(input, textarea):focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 2px; border-radius: var(--radius-control); }
+.tests-field:has([aria-invalid="true"]) { outline: 1px solid var(--color-danger); }
+.tests-field__error { color: var(--color-danger); font-size: var(--text-caption); }
+.tests-field__error:empty { display: none; }
+.tests-numbers-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.tests-primary { width: 100%; min-height: 52px; }
+.tests-muted, .tests-explainer, .tests-status, .tests-chart-description { font-size: var(--text-caption); color: var(--color-text-muted); }
+.tests-status:empty { display: none; }
+.tests-status[data-kind="error"] { color: var(--color-danger); }
+.tests-history-heading { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+.tests-history-card { padding: var(--space-4); }
+.tests-history-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); }
+.tests-history-card__title { font-size: var(--text-card-title); margin-bottom: var(--space-1); }
+.tests-history-card__date, .tests-history-card__meta { font-size: var(--text-caption); color: var(--color-text-muted); }
+.tests-history-card__score { flex: 0 0 auto; font-weight: 700; font-size: var(--text-metric); }
+.tests-history-card__delta { margin-top: var(--space-2); font-size: var(--text-caption); color: var(--color-text-muted); }
+.tests-history-card__actions { display: flex; justify-content: flex-end; margin-top: var(--space-3); }
+.tests-history-card__delete { min-height: 44px; font-size: var(--text-caption); }
+.tests-history-empty { display: grid; gap: var(--space-3); justify-items: start; }
+.tests-history-empty p { font-size: var(--text-body); }
+.tests-history-empty button, .tests-retry { min-height: 44px; }
+.tests-skeleton { min-height: 105px; color: var(--color-text-muted); }
+.tests-chart-card { padding: var(--space-4); }
+.tests-chart { width: 100%; min-height: 150px; overflow: hidden; }
+.tests-chart svg { display: block; max-width: 100%; height: auto; }
+.tests-chart text { fill: var(--color-text-muted); font-family: var(--font-sans); font-size: var(--text-caption); }
+.tests-chart .tests-chart__grid { stroke: var(--color-line); stroke-width: 1; }
+.tests-chart .tests-chart__line { fill: none; stroke: var(--color-text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.tests-chart .tests-chart__point { fill: var(--color-text); }
+.tests-chart-description { margin-top: var(--space-2); }
+.study-page [hidden] { display: none; }
+@media (min-width: 1024px) {
+  .tests-main { max-width: 1120px; }
+  .tests-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); }
+  .tests-history-column { margin-top: 0; }
+}

@@ -1,0 +1,71 @@
+# Production-подобный запуск: Nginx (frontend + proxy) -> FastAPI -> PostgreSQL в контейнере.
+#   cp .env.example .env   (заполнить)   затем:   docker compose up -d --build
+#   Сайт: http://localhost/   API: http://localhost/api/   Swagger: http://localhost/docs
+#
+# БД здесь НОВАЯ и пустая (volume fitness_stack_pgdata). Ваша существующая mydb не затрагивается.
+# Миграции не запускаются автоматически: см. README-DOCKER.md.
+# Никогда не используйте `docker compose down -v`: флаг -v удаляет volume с данными.
+name: fitness-stack
+
+services:
+  db:
+    image: postgres:${POSTGRES_VERSION:-15}-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?задайте POSTGRES_USER в .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в .env}
+      POSTGRES_DB: ${POSTGRES_DB:?задайте POSTGRES_DB в .env}
+    # порты НЕ публикуются: БД доступна только внутри сети fitness-net
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks: [fitness-net]
+
+  backend:
+    build:
+      context: ./fitness
+      target: prod
+    image: ${DOCKERHUB_USER:-local}/fitness-backend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      SECRET_KEY: ${SECRET_KEY:?задайте SECRET_KEY в .env}
+      ALGORITHM: ${ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-15}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
+      RESEND_API_KEY: ${RESEND_API_KEY:?задайте RESEND_API_KEY в .env}
+      EMAIL_FROM: ${EMAIL_FROM:?задайте EMAIL_FROM в .env}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost}
+      YOOKASSA_SHOP_ID: ${YOOKASSA_SHOP_ID:-}
+      YOOKASSA_SECRET_KEY: ${YOOKASSA_SECRET_KEY:-}
+      YOOKASSA_RETURN_URL: ${YOOKASSA_RETURN_URL:-http://localhost/}
+    # порты не публикуются: снаружи backend доступен только через Nginx
+    networks: [fitness-net]
+
+  frontend:
+    build:
+      context: ./front
+    image: ${DOCKERHUB_USER:-local}/fitness-frontend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    networks: [fitness-net]
+
+volumes:
+  pgdata:
+    name: fitness_stack_pgdata
+
+networks:
+  fitness-net:

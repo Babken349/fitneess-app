@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>VYRA - Загрузка...</title>
+    <script>
+        const hasToken = localStorage.getItem('vyra.access');
+        window.location.replace(hasToken ? './pages/home.html' : './pages/login.html');
+    </script>
+</head>
+<body>
+    <p>Перенаправление...</p>
+</body>
+</html>

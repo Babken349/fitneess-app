@@ -1,0 +1,42 @@
+# Development: backend и frontend в Docker, а БД ваша СУЩЕСТВУЮЩАЯ (mydb на компьютере).
+# Контейнер PostgreSQL не создаётся, ничего в базе не пересоздаётся.
+#   docker compose -f docker-compose.hostdb.yml up -d --build
+# Требования к вашему PostgreSQL (см. README-DOCKER.md, раздел 4): слушает не только 127.0.0.1
+# и разрешает подключение из сети Docker в pg_hba.conf.
+name: fitness-hostdb
+
+services:
+  backend:
+    build:
+      context: ./fitness
+      target: prod
+    image: ${DOCKERHUB_USER:-local}/fitness-backend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    # Остальные переменные (SECRET_KEY, RESEND_API_KEY...) берутся из вашего fitness/.env.
+    # Файл читает Compose на хосте и в образ не попадает.
+    env_file: ./fitness/.env
+    environment:
+      # environment важнее env_file: 127.0.0.1 из контейнера это сам контейнер, поэтому адрес хоста другой
+      DATABASE_URL: ${HOST_DATABASE_URL:?задайте HOST_DATABASE_URL в корневом .env}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8000:8000"   # прямой доступ к Swagger для отладки, только с этого компьютера
+    networks: [fitness-net]
+
+  frontend:
+    build:
+      context: ./front
+    image: ${DOCKERHUB_USER:-local}/fitness-frontend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    networks: [fitness-net]
+
+networks:
+  fitness-net:

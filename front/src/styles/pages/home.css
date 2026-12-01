@@ -1,0 +1,226 @@
+/* Dev 4 · B1 «Твой день» и «Все записи». Только токены, свои цвета не вводим. */
+.home-content {
+    flex: 1;
+    min-width: 0;
+}
+.home-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-4) calc(80px + env(safe-area-inset-bottom));
+    max-width: 1120px;
+    margin-inline: auto;
+    width: 100%;
+}
+.home-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+.home-muted {
+    color: var(--color-text-muted);
+    font-size: var(--text-caption);
+}
+.home-banner {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-control);
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+}
+.home-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+.home-aside {
+    display: none;
+}
+
+.home-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+.home-metric {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-4);
+}
+.home-metric__label {
+    color: var(--color-text-muted);
+    font-size: var(--text-caption);
+    font-weight: 400;
+}
+.home-metric__value {
+    font-size: var(--text-metric);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.home-sleep,
+.home-rhythm,
+.home-tests {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-5);
+}
+.home-label {
+    color: var(--color-text-muted);
+    font-size: var(--text-caption);
+    letter-spacing: 0.06em;
+}
+.home-big {
+    font-size: var(--text-metric-large);
+    font-weight: 700;
+    line-height: 1.1;
+}
+.home-link {
+    color: var(--color-secondary);
+    font-weight: 600;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+.home-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-control);
+    font-size: var(--text-button);
+    font-weight: 600;
+    text-decoration: none;
+}
+.home-button:hover {
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.home-today {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+.home-today__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+.home-records {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+.home-page [hidden] {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .home-main {
+        padding: var(--space-5) var(--space-6) var(--space-6);
+    }
+    .home-grid {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: start;
+    }
+    .home-metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .home-metric__value {
+        font-size: var(--text-metric-desktop);
+    }
+    .home-big {
+        font-size: var(--text-metric-large-desktop);
+    }
+    .home-aside {
+        display: flex;
+    }
+    .home-link--mobile {
+        display: none;
+    }
+}
+
+/* Макет Figma */
+.home-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+.home-metric__value {
+    font-size: var(--text-metric);
+}
+.home-label {
+    color: var(--color-secondary);
+}
+.home-sleep__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    color: var(--color-secondary);
+    font-size: var(--text-caption);
+}
+.home-sleep__link {
+    color: var(--color-secondary);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+.home-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+.home-today h2 {
+    color: var(--color-text-muted);
+    font-size: var(--text-body);
+    font-weight: 400;
+}
+.home-today .home-link--mobile {
+    color: var(--color-text);
+    font-weight: 700;
+}
+.home-rhythm h2 {
+    font-size: var(--text-h1);
+}
+.home-rhythm .home-button {
+    align-self: stretch;
+    margin-block: var(--space-2);
+}
+.home-tests {
+    padding: var(--space-4);
+}
+.home-tests h2 {
+    color: var(--color-secondary);
+    font-size: var(--text-card-title);
+}
+
+@media (min-width: 1024px) {
+    .home-metric__value {
+        font-size: var(--text-metric);
+    }
+    .home-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .home-today h2 {
+        color: var(--color-text);
+        font-size: var(--text-metric);
+        font-weight: 600;
+    }
+}

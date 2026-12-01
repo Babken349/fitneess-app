@@ -1,0 +1,15 @@
+# Не должно попадать в образ frontend
+.fixbak
+.git
+.gitignore
+.editorconfig
+.prettierrc
+eslint.config.js
+node_modules
+tests
+docs
+frontend-api-docs
+*.md
+!vendor/**/*.md
+Dockerfile
+.dockerignore

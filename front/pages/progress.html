@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Твой прогресс — VYRA</title>
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../src/styles/base.css" />
+    <link rel="stylesheet" href="../src/styles/pages/glass-shell.css" />
+    <link rel="stylesheet" href="../src/styles/pages/progress.css" />
+  </head>
+  <body>
+    <div class="progress-page glass-shell app-container">
+      <aside class="sidebar" aria-label="Боковое меню">
+        <div class="sidebar__brand">
+          <h2 data-chrome="brand"></h2>
+          <span>ЛИЧНЫЙ КАБИНЕТ</span>
+        </div>
+        <nav class="sidebar__nav" aria-label="Основные разделы">
+          <a href="home.html" class="sidebar__link" data-target="home">Главная</a>
+          <a href="workout.html" class="sidebar__link" data-target="workouts">Тренировки</a>
+          <a href="progress.html" class="sidebar__link" data-target="progress" aria-current="page">Прогресс</a>
+          <a href="study.html" class="sidebar__link" data-target="study">Спорт и учёба</a>
+          <a href="profile.html" class="sidebar__link" data-target="profile">Профиль</a>
+        </nav>
+        <div class="sidebar__user">
+          <span class="sidebar__user-name" data-chrome="name"></span>
+          <span class="sidebar__user-status" data-chrome="role">Участник исследования</span>
+        </div>
+      </aside>
+
+      <div class="progress-content">
+        <header class="glass-topbar">
+          <span class="glass-topbar__brand" data-chrome="brand"></span>
+          <span class="glass-topbar__crumb" data-chrome="crumb"></span>
+          <span class="glass-topbar__demo glass-topbar__demo--m" data-chrome="demo-m" hidden>Демо</span>
+          <span class="glass-topbar__demo glass-topbar__demo--d" data-chrome="demo-d" hidden></span>
+        </header>
+
+        <main id="progress-main" class="progress-main">
+          <div class="progress-intro">
+            <h1>Твой прогресс</h1>
+            <p id="progress-subtitle" class="progress-subtitle"></p>
+          </div>
+
+          <div class="progress-toolbar">
+            <div class="progress-tabs glass-switch" role="tablist" aria-label="Раздел прогресса">
+              <button id="tab-weight" class="progress-tab glass-switch__item" role="tab" type="button" data-tab="weight" aria-selected="true" aria-controls="panel-weight">Вес</button>
+              <button id="tab-measure" class="progress-tab glass-switch__item" role="tab" type="button" data-tab="measure" aria-selected="false" tabindex="-1" aria-controls="panel-measure">Измерения</button>
+            </div>
+            <a class="glass-switch__link" href="stats.html">Сон →</a>
+          </div>
+
+          <div id="progress-state"></div>
+
+          <div id="progress-content" hidden>
+            <section id="panel-weight" class="progress-panel" role="tabpanel" aria-labelledby="tab-weight">
+              <div id="weight-form-card" class="glass-card progress-form-card" hidden>
+                <form id="weight-form" novalidate>
+                  <div class="progress-field">
+                    <label class="progress-field__label" for="weight-input">Вес, кг</label>
+                    <input id="weight-input" class="progress-field__input" name="weight" type="text" inputmode="decimal" autocomplete="off" aria-describedby="weight-error" />
+                    <p id="weight-error" class="progress-field__error" aria-live="polite"></p>
+                  </div>
+                  <div class="progress-actions">
+                    <button id="weight-submit" class="btn--primary" type="submit">Сохранить вес</button>
+                    <button id="weight-cancel" class="btn--secondary" type="button">Отмена</button>
+                  </div>
+                </form>
+              </div>
+
+              <div id="weight-empty"></div>
+
+              <div id="weight-data" class="progress-grid" hidden>
+                <div class="progress-col">
+                  <article id="weight-last" class="glass-card progress-last"></article>
+
+                  <section class="glass-card progress-chart" aria-labelledby="chart-title">
+                    <h2 id="chart-title">Вес за неделю</h2>
+                    <p id="chart-caption" class="progress-caption"></p>
+                    <div id="chart-wrap" class="progress-chart__wrap"></div>
+                  </section>
+
+                  <div class="progress-actions">
+                    <button id="add-weight" class="btn--primary" type="button">Добавить вес</button>
+                    <button id="add-measure" class="btn--secondary" type="button">Добавить измерение</button>
+                  </div>
+
+                  <section class="glass-card progress-measure-card" aria-labelledby="measure-card-title">
+                    <h2 id="measure-card-title">Последние измерения</h2>
+                    <a class="progress-measure-card__link" href="measurements.html">История замеров →</a>
+                  </section>
+                </div>
+
+                <div class="progress-col">
+                <article id="duration-card" class="glass-card progress-last progress-duration" aria-labelledby="duration-label">
+                  <p id="duration-label" class="progress-label">ПРОДОЛЖИТЕЛЬНОСТЬ</p>
+                  <p id="duration-value" class="progress-big">—</p>
+                  <p id="duration-note" class="progress-delta"></p>
+                  <button id="duration-retry" class="btn--secondary" type="button" hidden>Повторить</button>
+                </article>
+                <section class="progress-col" aria-labelledby="weight-history-title">
+                  <h2 id="weight-history-title">История веса</h2>
+                  <ul id="weight-history-list" class="progress-list"></ul>
+                  <button id="weight-more" class="btn--secondary" type="button" hidden>Показать ещё</button>
+                  <p class="progress-caption progress-sleep-note">Сон доступен во вкладке «Сон».</p>
+                </section>
+                </div>
+              </div>
+            </section>
+
+            <section id="panel-measure" class="progress-panel" role="tabpanel" aria-labelledby="tab-measure" hidden>
+              <div id="measure-form-card" class="glass-card progress-form-card" hidden>
+                <form id="measure-form" novalidate>
+                  <p class="progress-caption">Все поля необязательные, нужно заполнить хотя бы одно. Единицы: сантиметры.</p>
+                  <div id="measure-fields" class="progress-fields"></div>
+                  <p id="measure-form-error" class="progress-field__error" aria-live="polite"></p>
+                  <div class="progress-actions">
+                    <button id="measure-submit" class="btn--primary" type="submit">Сохранить измерение</button>
+                    <button id="measure-cancel" class="btn--secondary" type="button">Отмена</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="progress-measure-head">
+                <h2 id="measure-title">Последние измерения</h2>
+                <button id="add-measure-tab" class="btn--primary" type="button">Добавить измерение</button>
+              </div>
+              <div id="measure-list"></div>
+              <div class="progress-actions">
+                <a id="measure-history-link" class="progress-link" href="measurements.html" hidden>История замеров →</a>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <nav class="nav-mobile" aria-label="Основные разделы">
+          <a href="home.html" class="nav-mobile__item" data-target="home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z" /><path d="M9 20v-6h6v6" /></svg><span>Главная</span>
+          </a>
+          <a href="workout.html" class="nav-mobile__item" data-target="workouts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M10 5h9v9" /></svg><span>Тренировки</span>
+          </a>
+          <a href="progress.html" class="nav-mobile__item nav-mobile__item--active" data-target="progress" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M10 5v14M15 5v14M20 5v14" /></svg><span>Прогресс</span>
+          </a>
+          <a href="study.html" class="nav-mobile__item" data-target="study">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg><span>Учёба</span>
+          </a>
+          <a href="profile.html" class="nav-mobile__item" data-target="profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-7 15-7 16 0" /></svg><span>Профиль</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+    <script type="module" src="../src/js/pages/progress.js"></script>
+  </body>
+</html>

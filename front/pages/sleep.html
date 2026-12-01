@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Записать сон — VYRA</title>
+    <!-- Используем стили Dev 1 и только локальные правила экрана S2. -->
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../src/styles/base.css" />
+    <link rel="stylesheet" href="../src/styles/pages/sleep.css" />
+  </head>
+  <body>
+    <div class="sleep-page">
+      <div class="sleep-container">
+        <header class="sleep-topbar">
+          <span id="sleep-brand" class="sleep-topbar__brand"></span>
+          <span id="sleep-demo" class="sleep-topbar__demo" hidden>Демо</span>
+        </header>
+
+        <main class="sleep-main">
+          <header class="sleep-intro">
+            <h1>Записать сон</h1>
+            <p class="sleep-subtitle">Добровольная запись · дата пробуждения</p>
+          </header>
+
+          <form id="sleep-form" novalidate>
+            <div class="glass-card sleep-date-card">
+              <label for="sleep-date" class="sleep-label">Дата пробуждения</label>
+              <div class="sleep-date-card__control">
+                <span id="sleep-date-shown" class="sleep-date-card__shown" aria-hidden="true"></span>
+                <input id="sleep-date" name="sleep_date" class="sleep-date-card__input"
+                  type="date" required aria-describedby="sleep-date-error" />
+              </div>
+              <p class="sleep-field-error" id="sleep-date-error" aria-live="polite"></p>
+            </div>
+
+            <div class="glass-card sleep-times-card">
+              <div class="sleep-times-card__row">
+                <label for="sleep-bedtime" id="sleep-bedtime-label" class="sleep-times-card__label">Заснул(а)</label>
+                <span id="sleep-bedtime-shown" class="sleep-times-card__shown" aria-hidden="true">23:30</span>
+                <input id="sleep-bedtime" name="bedtime" class="sleep-times-card__input"
+                  type="time" value="23:30" required aria-describedby="sleep-time-error" />
+              </div>
+              <div class="sleep-times-card__row">
+                <label for="sleep-wake-time" id="sleep-wake-label" class="sleep-times-card__label">Проснулся(ась)</label>
+                <span id="sleep-wake-shown" class="sleep-times-card__shown" aria-hidden="true">07:00</span>
+                <input id="sleep-wake-time" name="wake_time" class="sleep-times-card__input"
+                  type="time" value="07:00" required aria-describedby="sleep-time-error" />
+              </div>
+              <p class="sleep-field-error" id="sleep-time-error" aria-live="polite"></p>
+            </div>
+
+            <section class="glass-card sleep-duration-card" aria-labelledby="sleep-duration-heading">
+              <h2 id="sleep-duration-heading" class="sleep-duration-card__heading">ПРОДОЛЖИТЕЛЬНОСТЬ</h2>
+              <output id="sleep-duration" class="sleep-duration-card__value" aria-live="polite">7 ч 30 мин</output>
+              <p id="sleep-duration-detail" class="sleep-duration-card__detail">Рассчитана с переходом через полночь</p>
+            </section>
+
+            <div class="glass-card sleep-note-card">
+              <label for="sleep-note" class="sleep-label">Заметка · необязательно</label>
+              <textarea id="sleep-note" name="note" rows="1" maxlength="500"
+                placeholder="Добавить заметку" aria-describedby="sleep-note-error"></textarea>
+              <p id="sleep-note-error" class="sleep-field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="sleep-actions">
+              <button id="sleep-submit" type="submit" class="btn--primary sleep-action">Сохранить сон</button>
+              <button id="sleep-cancel" type="button" class="btn--secondary sleep-action">Отмена</button>
+            </div>
+
+            <div class="sleep-feedback" aria-live="polite">
+              <p id="sleep-status" class="sleep-status"></p>
+              <button id="sleep-edit-existing" type="button" class="btn--secondary sleep-edit-existing" hidden>Изменить</button>
+              <button id="sleep-retry" type="button" class="btn--secondary sleep-edit-existing" hidden>Повторить</button>
+            </div>
+          </form>
+
+          <p class="sleep-disclaimer">Учитываем продолжительность сна.<br />Оценку качества сна не рассчитываем.</p>
+
+          <section class="sleep-history" aria-labelledby="sleep-history-heading">
+            <div class="sleep-history__heading-row">
+              <h2 id="sleep-history-heading">История сна</h2>
+              <span id="sleep-history-mode" class="sleep-history__mode" hidden>Демо-записи</span>
+            </div>
+            <div id="sleep-history-list" aria-busy="true" aria-live="polite"></div>
+            <p id="sleep-history-status" class="sleep-status" role="status" aria-live="polite"></p>
+            <button id="sleep-history-retry" type="button" class="btn--secondary sleep-history__retry" hidden>Повторить</button>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script type="module" src="../src/js/pages/sleep.js"></script>
+  </body>
+</html>

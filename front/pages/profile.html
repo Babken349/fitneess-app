@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — VYRA</title>
+    <link rel="stylesheet" href="../src/styles/style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar__brand">
+                <h2>Спорт<br>и учёба</h2>
+                <span>ЛИЧНЫЙ КАБИНЕТ</span>
+            </div>
+            <nav class="sidebar__nav">
+                <a href="home.html" class="sidebar__link">Главная</a>
+                <a href="workout.html" class="sidebar__link">Тренировки</a>
+                <a href="progress.html" class="sidebar__link">Прогресс</a>
+                <a href="study.html" class="sidebar__link">Спорт и учёба</a>
+                <a href="profile.html" class="sidebar__link sidebar__link--active">Профиль</a>
+            </nav>
+            <div class="sidebar__user">
+                <div class="sidebar__user-name" id="sidebar-name">Александр</div>
+                <div class="sidebar__user-status">Участник исследования</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h1>Профиль</h1>
+            <p class="text-muted" style="margin-bottom: 24px;">Данные твоего аккаунта.</p>
+            
+            <div class="glass-card" style="max-width: 480px; margin-bottom: 24px; padding: 24px;">
+                <div class="field" style="margin-bottom: 16px;">
+                    <span class="field__label">Логин</span>
+                    <div id="profile-login" style="font-size: 16px; font-weight: 600;">Александр</div>
+                </div>
+                <div class="field" style="margin-bottom: 16px;">
+                    <span class="field__label">Email</span>
+                    <div id="profile-email" style="font-size: 16px;">sasha@example.ru</div>
+                </div>
+                <div class="field" style="margin-bottom: 0;">
+                    <span class="field__label">Статус</span>
+                    <div id="profile-status" style="font-size: 16px; color: var(--color-accent);">Участник исследования</div>
+                </div>
+            </div>
+
+            <p id="profile-message" class="text-muted" role="status" aria-live="polite" style="margin-bottom: 16px;" hidden></p>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <button id="btn-logout" class="btn--primary" type="button">Выйти</button>
+                <button id="btn-logout-all" class="btn--secondary btn--danger" type="button">Выйти на всех устройствах</button>
+            </div>
+        </main>
+
+        <nav class="nav-mobile">
+            <a href="home.html" class="nav-mobile__item">Главная</a>
+            <a href="workout.html" class="nav-mobile__item">Тренировки</a>
+            <a href="progress.html" class="nav-mobile__item">Прогресс</a>
+            <a href="study.html" class="nav-mobile__item">Учёба</a>
+            <a href="profile.html" class="nav-mobile__item nav-mobile__item--active">Профиль</a>
+        </nav>
+
+    </div>
+    <script type="module" src="../src/js/pages/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+:root {
+    /* фон приложения */
+    --color-bg-1: #151A20;
+    --color-bg-2: #202838;
+    --color-bg-3: #303B55;
+    --color-bg-4: #465276;
+    --gradient-app: linear-gradient(165.96deg, #151A20 8%, #202838 32%, #303B55 60%, #465276 88%);
+
+    /* поверхности */
+    --color-surface-deep: #101419;
+    --color-surface: #222B35;
+    --color-surface-raised: #2C3643; /* вторичные кнопки */
+    --color-line: #3C4858;
+
+    /* текст */
+    --color-text: #F3F6FA;
+    --color-text-muted: #B1BDCF;
+    --color-text-on-accent: #151A20;
+
+    /* акценты */
+    --color-accent: #D4F77D; /* лайм: главные кнопки, активный пункт, текущий подход, данные активности */
+    --color-secondary: #A7AEFF; /* сиреневый: ссылки, выбранная оценка 1-5, данные сна */
+    --color-danger: #FFAAA5; /* коралловый: только ошибки */
+
+    /* стекло (карточки) */
+    --glass-fill: linear-gradient(135deg, rgba(243, 246, 250, 0.16) 7.14%, rgba(167, 174, 255, 0.07) 39.29%, rgba(34, 43, 53, 0.22) 78.57%);
+    --glass-border: linear-gradient(143.13deg, rgba(243, 246, 250, 0.65) 3.57%, rgba(167, 174, 255, 0.22) 35.71%, rgba(243, 246, 250, 0.1) 75%);
+    --glass-shade: rgba(21, 26, 32, 0.28);
+
+    /* радиусы и отступы */
+    --radius-card: 24px;
+    --radius-control: 18px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+
+    /* шрифт */
+    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* размеры текста (из ТЗ раздел 2, таблица) */
+    --text-h1: 28px;
+    --text-h1-desktop: 34px;
+    --text-metric-large: 36px;
+    --text-metric-large-desktop: 40px;
+    --text-metric: 22px;
+    --text-metric-desktop: 24px;
+    --text-card-title: 16px;
+    --text-body: 14px;
+    --text-caption: 12px;
+    --text-button: 15px;
+
+    /* брейкпоинты */
+    --bp-desktop: 1024px;
+}

@@ -1,0 +1,213 @@
+/* Кастомный dropdown для выбора предмета (study.html, tests.html).
+   Нативный <select> остаётся в DOM скрытым и служит источником значения для форм и JS. */
+
+.custom-select {
+  --cs-bg: #0f2418;
+  --cs-bg-hover: #123023;
+  --cs-text: #ecfdf5;
+  --cs-border: rgba(74, 222, 128, 0.28);
+  --cs-border-hover: rgba(74, 222, 128, 0.55);
+  --cs-arrow: #86efac;
+  --cs-menu-bg: #ffffff;
+  --cs-item-text: #0f172a;
+  --cs-item-muted: #64748b;
+  --cs-item-hover-bg: #dcfce7;
+  --cs-item-selected-bg: #bbf7d0;
+  --cs-item-accent: #14532d;
+  --cs-check: #16a34a;
+  --cs-duration: 160ms;
+
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.custom-select.is-open {
+  z-index: 50;
+}
+
+/* Скрытый нативный select: остаётся в форме, но не виден и не получает клики */
+.custom-select .custom-select__native {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Кнопка */
+.custom-select__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--cs-border);
+  border-radius: 12px;
+  background: var(--cs-bg);
+  color: var(--cs-text);
+  font: inherit;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.custom-select__button:hover {
+  border-color: var(--cs-border-hover);
+  background: var(--cs-bg-hover);
+}
+
+.custom-select__button:focus-visible {
+  outline: 2px solid var(--color-secondary, #a7aeff);
+  outline-offset: 2px;
+}
+
+.custom-select__button[aria-invalid="true"] {
+  border-color: var(--color-danger, #ffaaa5);
+}
+
+.custom-select__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.custom-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-select__button[data-empty="true"] .custom-select__value {
+  color: rgba(236, 253, 245, 0.7);
+}
+
+.custom-select__arrow {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--cs-arrow);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--cs-duration) ease;
+}
+
+.custom-select.is-open .custom-select__arrow {
+  transform: rotate(180deg);
+}
+
+/* Меню */
+.custom-select__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--cs-menu-bg);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.28);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--cs-duration) ease,
+    transform var(--cs-duration) ease,
+    visibility 0s linear var(--cs-duration);
+}
+
+.custom-select.is-up .custom-select__list {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform: translateY(6px);
+}
+
+.custom-select.is-open .custom-select__list {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    opacity var(--cs-duration) ease,
+    transform var(--cs-duration) ease,
+    visibility 0s;
+}
+
+/* Пункты */
+.custom-select__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--cs-menu-bg);
+  color: var(--cs-item-text);
+  font-size: var(--text-body, 14px);
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.custom-select__option + .custom-select__option {
+  margin-top: 2px;
+}
+
+.custom-select__option::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 5' fill='none' stroke='%2316a34a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+.custom-select__option--empty {
+  color: var(--cs-item-muted);
+}
+
+.custom-select__option:hover,
+.custom-select__option.is-active {
+  background: var(--cs-item-hover-bg);
+  color: var(--cs-item-accent);
+}
+
+.custom-select__option[aria-selected="true"] {
+  background: var(--cs-item-selected-bg);
+  color: var(--cs-item-accent);
+  font-weight: 500;
+}
+
+.custom-select__option[aria-selected="true"]::before {
+  opacity: 1;
+}
+
+.custom-select__option[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (pointer: coarse) {
+  .custom-select__option {
+    min-height: 44px;
+  }
+}

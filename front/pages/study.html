@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Записать подготовку — VYRA</title>
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../src/styles/base.css" />
+    <link rel="stylesheet" href="../src/styles/components/custom-select.css" />
+    <link rel="stylesheet" href="../src/styles/components/record-card.css" />
+    <link rel="stylesheet" href="../src/styles/pages/study.css" />
+  </head>
+  <body>
+    <div class="study-page app-container">
+      <!-- Временная статическая навигация. Dev 1 заменит её на mountShell({ active: 'study' })
+           после завершения общего контракта. Общие CSS и JS не меняем. -->
+      <aside class="sidebar study-sidebar" aria-label="Боковое меню">
+        <div class="sidebar__brand">
+          <h2 id="study-sidebar-brand"></h2>
+          <span>ЛИЧНЫЙ КАБИНЕТ</span>
+        </div>
+        <nav class="sidebar__nav" aria-label="Основные разделы">
+          <a href="home.html" class="sidebar__link" data-target="home">Главная</a>
+          <a href="workout.html" class="sidebar__link" data-target="workouts">Тренировки</a>
+          <a href="progress.html" class="sidebar__link" data-target="progress">Прогресс</a>
+          <a href="study.html" class="sidebar__link" data-target="study" aria-current="page">Спорт и учёба</a>
+          <a href="profile.html" class="sidebar__link" data-target="profile">Профиль</a>
+        </nav>
+        <div class="sidebar__user">
+          <span class="sidebar__user-status">Участник исследования</span>
+        </div>
+      </aside>
+
+      <div class="study-content">
+        <header class="study-topbar">
+          <span id="study-brand" class="study-topbar__brand"></span>
+          <div class="study-topbar__right">
+            <span id="study-desktop-date" class="study-topbar__date"></span>
+            <span id="study-demo" class="study-topbar__demo" hidden>Демо</span>
+          </div>
+        </header>
+
+        <main id="study-main" class="study-main">
+          <div class="study-intro">
+            <h1>Записать подготовку</h1>
+            <p class="study-subtitle">Небольшие шаги складываются в историю</p>
+          </div>
+
+          <div class="study-columns">
+            <section class="study-form-section" aria-label="Новое учебное занятие">
+              <form id="study-form" novalidate>
+                <div class="study-first-row">
+                  <div class="study-field">
+                    <label class="study-field__label" for="study-date">Дата занятия</label>
+                    <input id="study-date" class="study-field__input" type="text" readonly
+                      aria-describedby="study-date-hint" />
+                    <span id="study-date-hint" class="study-visually-hidden">Сегодняшняя дата, устанавливается автоматически</span>
+                  </div>
+                  <div class="study-field">
+                    <label class="study-field__label" for="study-subject">Предмет</label>
+                    <select id="study-subject" name="subject" data-custom-select aria-describedby="study-subject-error">
+                      <option value="">Без предмета</option>
+                    </select>
+                    <p id="study-subject-error" class="study-field__error" aria-live="polite"></p>
+                  </div>
+                </div>
+
+                <div class="study-field">
+                  <label class="study-field__label" for="study-duration">Продолжительность</label>
+                  <div class="study-duration-input">
+                    <input id="study-duration" name="duration_minutes" class="study-field__input"
+                      type="number" inputmode="numeric" min="1" max="720" step="1"
+                      aria-describedby="study-duration-error" />
+                    <span class="study-duration-input__unit" aria-hidden="true">мин</span>
+                  </div>
+                  <p id="study-duration-error" class="study-field__error" aria-live="polite"></p>
+                </div>
+
+                <fieldset class="study-concentration scale" aria-describedby="study-scale-hint study-concentration-error">
+                  <legend>Как удавалось сосредоточиться?</legend>
+                  <div class="study-scale-options">
+                    <div class="scale__option"><input class="scale__radio" id="study-focus-1" name="concentration" type="radio" value="1" /><label class="scale__label" for="study-focus-1">1</label></div>
+                    <div class="scale__option"><input class="scale__radio" id="study-focus-2" name="concentration" type="radio" value="2" /><label class="scale__label" for="study-focus-2">2</label></div>
+                    <div class="scale__option"><input class="scale__radio" id="study-focus-3" name="concentration" type="radio" value="3" /><label class="scale__label" for="study-focus-3">3</label></div>
+                    <div class="scale__option"><input class="scale__radio" id="study-focus-4" name="concentration" type="radio" value="4" /><label class="scale__label" for="study-focus-4">4</label></div>
+                    <div class="scale__option"><input class="scale__radio" id="study-focus-5" name="concentration" type="radio" value="5" /><label class="scale__label" for="study-focus-5">5</label></div>
+                  </div>
+                  <p id="study-scale-hint" class="study-scale-hint">
+                    1 — было сложно · 5 — легко удерживал(а) внимание
+                    <span id="study-demo-scale-note" hidden>Пример шкалы: требует согласования методики.</span>
+                  </p>
+                  <p id="study-concentration-error" class="study-field__error" aria-live="polite"></p>
+                </fieldset>
+
+                <div class="study-field">
+                  <label class="study-field__label" for="study-notes">Заметка · необязательно</label>
+                  <textarea id="study-notes" name="notes" class="study-field__input study-field__textarea"
+                    rows="1" maxlength="1000" placeholder="Добавить заметку"
+                    aria-describedby="study-notes-error"></textarea>
+                  <p id="study-notes-error" class="study-field__error" aria-live="polite"></p>
+                </div>
+                <button id="study-submit" class="btn--primary study-submit" type="submit">Сохранить занятие</button>
+                <p id="study-form-status" class="study-form-status" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+
+            <aside class="study-latest" aria-label="Последние записи и ссылки">
+              <section class="study-latest__section" aria-labelledby="study-latest-heading">
+                <h2 id="study-latest-heading" class="study-latest__heading">Последние записи</h2>
+                <div id="study-records" class="study-records" aria-live="polite" aria-busy="true">
+                  <p class="study-load-message">Загружаем последние записи…</p>
+                </div>
+                <div id="study-records-feedback" class="study-records-feedback" role="status" aria-live="polite"></div>
+                <button id="study-retry" class="btn--secondary study-retry" type="button" hidden>Повторить</button>
+              </section>
+              <section class="glass-card study-side-card" aria-labelledby="study-sleep-heading">
+                <h2 id="study-sleep-heading" class="study-side-card__eyebrow">СОН · ПОСЛЕДНЯЯ НОЧЬ</h2>
+                <p id="study-last-sleep" class="study-side-card__value">—</p>
+                <a href="sleep.html" class="study-side-card__link">Записать сон →</a>
+              </section>
+              <section class="glass-card study-side-card" aria-labelledby="study-tests-heading">
+                <h2 id="study-tests-heading" class="study-side-card__heading">Результаты тестов</h2>
+                <p class="study-side-card__detail">Сохраняй результаты и наблюдай за изменениями.</p>
+                <a href="tests.html" class="study-side-card__link">К результатам →</a>
+              </section>
+            </aside>
+          </div>
+        </main>
+
+        <nav class="nav-mobile study-bottom-nav" aria-label="Основные разделы">
+          <a href="home.html" class="nav-mobile__item" data-target="home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z" /><path d="M9 20v-6h6v6" /></svg><span>Главная</span>
+          </a>
+          <a href="workout.html" class="nav-mobile__item" data-target="workouts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M10 5h9v9" /></svg><span>Тренировки</span>
+          </a>
+          <a href="progress.html" class="nav-mobile__item" data-target="progress">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M10 5v14M15 5v14M20 5v14" /></svg><span>Прогресс</span>
+          </a>
+          <a href="study.html" class="nav-mobile__item nav-mobile__item--active" data-target="study" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg><span>Учёба</span>
+          </a>
+          <a href="profile.html" class="nav-mobile__item" data-target="profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-7 15-7 16 0" /></svg><span>Профиль</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+    <script type="module" src="../src/js/components/custom-select.js"></script>
+    <script type="module" src="../src/js/pages/study.js"></script>
+  </body>
+</html>

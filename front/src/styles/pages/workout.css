@@ -1,0 +1,535 @@
+/*
+ * Dev 3 · C6 «Активная тренировка» и экран выбора тренировки.
+ * Mobile-first: базовые стили для 390 px, расширение с 1024 px (ТЗ 5.3).
+ * Все цвета, отступы, радиусы и размеры текста — только из tokens.css.
+ */
+
+.workout-content {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-4);
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+/* Шапка экрана */
+.workout-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 24px;
+    margin-bottom: var(--space-5);
+}
+
+.workout-topbar__brand {
+    color: var(--color-text);
+    font-size: var(--text-body);
+    font-weight: 600;
+}
+
+.workout-topbar__right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.workout-topbar__date,
+.workout-topbar__demo--long,
+.workout-breadcrumbs {
+    display: none;
+}
+
+.workout-topbar__demo {
+    color: var(--color-text);
+    font-size: var(--text-body);
+    font-weight: 600;
+}
+
+/* Заголовок экрана */
+.workout-intro {
+    margin-bottom: var(--space-4);
+}
+
+.workout-subtitle {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-caption);
+}
+
+/* Колонки: одна на мобильном, две на desktop */
+.workout-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+}
+
+.workout-main-column,
+.workout-side-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+/* Карточки */
+.workout-card__title {
+    font-size: var(--text-card-title);
+    font-weight: 600;
+}
+
+.workout-card__eyebrow {
+    font-size: var(--text-caption);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.workout-card__text {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-body);
+}
+
+.workout-card__action {
+    margin-top: var(--space-4);
+    width: 100%;
+    min-height: 44px;
+}
+
+.workout-card .field:first-of-type {
+    margin-top: var(--space-4);
+}
+
+/* Карточка упражнения */
+.workout-exercise__label {
+    color: var(--color-accent);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.workout-exercise__name {
+    margin-top: var(--space-2);
+    font-size: var(--text-metric);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.workout-exercise__target {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-caption);
+}
+
+/* Таблица подходов */
+.sets-table {
+    width: 100%;
+    margin-top: var(--space-4);
+    border-collapse: collapse;
+    font-size: var(--text-body);
+}
+
+.sets-table th {
+    text-align: left;
+    padding: var(--space-2) var(--space-2);
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-text-muted);
+    font-size: var(--text-caption);
+    font-weight: 400;
+}
+
+.sets-table td {
+    padding: var(--space-2) var(--space-2);
+    border-bottom: 1px solid var(--color-line);
+    vertical-align: middle;
+}
+
+.sets-table tr:last-child td {
+    border-bottom: none;
+}
+
+.set-row__number {
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.set-row__value {
+    font-weight: 600;
+}
+
+.set-row--current .set-row__number,
+.set-row--current .set-row__value {
+    color: var(--color-accent);
+}
+
+.set-row--next .set-row__value {
+    color: var(--color-text-muted);
+    font-weight: 400;
+}
+
+.set-row--pending {
+    opacity: 0.6;
+}
+
+.set-row__check {
+    margin-left: var(--space-2);
+    color: var(--color-accent);
+}
+
+.set-row__input {
+    width: 100%;
+    min-width: 56px;
+    min-height: 44px;
+    background-color: var(--color-surface-deep);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    padding: var(--space-2) var(--space-3);
+    color: var(--color-accent);
+    font-family: inherit;
+    font-size: var(--text-body);
+    font-weight: 600;
+}
+
+.set-row__input:focus {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+.set-row__input--error {
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+}
+
+.set-row__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: flex-end;
+}
+
+.set-row__action {
+    min-height: 44px;
+    padding: var(--space-2);
+    color: var(--color-secondary);
+    font-size: var(--text-caption);
+}
+
+/* Ошибки и статусы */
+.workout-field-error {
+    margin-top: var(--space-2);
+    color: var(--color-danger);
+    font-size: var(--text-caption);
+    min-height: 0;
+}
+
+.workout-field-error:empty {
+    margin-top: 0;
+}
+
+.workout-form-status {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-caption);
+}
+
+.workout-form-status[data-kind='error'] {
+    color: var(--color-danger);
+}
+
+/* Кнопки экрана */
+.workout-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+.workout-actions > button,
+.workout-actions > a {
+    min-height: 44px;
+}
+
+.workout-summary__link {
+    display: inline-block;
+    text-align: center;
+    background-color: var(--color-accent);
+    color: var(--color-text-on-accent);
+    border-radius: var(--radius-control);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-button);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.workout-summary__link:hover {
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.workout-actions__text {
+    align-self: center;
+}
+
+/* Подтверждение завершения */
+.workout-confirm {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-line);
+}
+
+.workout-confirm__title {
+    font-size: var(--text-card-title);
+    font-weight: 600;
+}
+
+.workout-confirm__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+}
+
+.workout-confirm__actions button {
+    flex: 1;
+    min-height: 44px;
+}
+
+/* Список упражнений дня: на мобильном его нет в макете */
+.workout-day-card {
+    display: none;
+}
+
+.workout-day-list {
+    margin-top: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    list-style: none;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.workout-day-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+}
+
+.workout-day-item--current {
+    background-color: var(--color-surface-raised);
+}
+
+.workout-day-item__name {
+    font-size: var(--text-body);
+    font-weight: 600;
+}
+
+.workout-day-item--current .workout-day-item__name {
+    color: var(--color-accent);
+}
+
+.workout-day-item__status {
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+}
+
+/* История тренировок на экране выбора */
+.workout-history {
+    margin-top: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.workout-history__item {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-body);
+}
+
+.workout-history__date {
+    color: var(--color-text);
+}
+
+.workout-history__value {
+    color: var(--color-text-muted);
+}
+
+.workout-history__empty {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-caption);
+}
+
+/* Итог тренировки */
+.workout-summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+}
+
+.workout-summary__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+}
+
+.workout-summary__label {
+    color: var(--color-text-muted);
+    font-size: var(--text-caption);
+}
+
+.workout-summary__value {
+    font-size: var(--text-metric);
+    font-weight: 700;
+}
+
+/* Состояния (локальная копия state.js, см. workout-states.js) */
+.state-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-card);
+    background: var(--glass-fill);
+}
+
+.state-skeleton__row {
+    height: 20px;
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface-raised);
+}
+
+.state-skeleton__hint {
+    color: var(--color-text-muted);
+    font-size: var(--text-caption);
+}
+
+.state-card__title {
+    font-size: var(--text-card-title);
+    font-weight: 600;
+}
+
+.state-card__text {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-body);
+}
+
+.state-card--error .state-card__text {
+    color: var(--color-danger);
+}
+
+.state-card__action {
+    margin-top: var(--space-4);
+    min-height: 44px;
+}
+
+/* Нижняя панель: размеры иконок и областей нажатия (ТЗ 6.3, 44×44) */
+.workout-bottom-nav .nav-mobile__item {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    justify-content: center;
+    font-size: var(--text-caption);
+}
+
+.workout-bottom-nav svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Служебный класс: текст только для скринридера */
+.workout-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* --- Desktop от 1024 px (значение брейкпоинта одно, ТЗ 5.3) --- */
+@media (min-width: 1024px) {
+    .workout-content {
+        padding: var(--space-6);
+        padding-bottom: var(--space-6);
+    }
+
+    .workout-topbar__brand,
+    .workout-topbar__demo--short {
+        display: none;
+    }
+
+    .workout-breadcrumbs {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        color: var(--color-text-muted);
+        font-size: var(--text-caption);
+    }
+
+    .workout-topbar__date,
+    .workout-topbar__demo--long {
+        display: inline;
+        font-size: var(--text-caption);
+        color: var(--color-text-muted);
+        font-weight: 400;
+    }
+
+    .workout-columns {
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: var(--space-5);
+    }
+
+    .workout-day-card {
+        display: block;
+    }
+
+    .workout-exercise__name {
+        font-size: var(--text-metric-desktop);
+    }
+
+    .workout-summary__value {
+        font-size: var(--text-metric-desktop);
+    }
+
+    .workout-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .workout-actions > button,
+    .workout-actions > a {
+        flex: 0 0 auto;
+    }
+
+    /* Текстовая кнопка «Завершить тренировку» остаётся под двумя кнопками (ТЗ 11.1) */
+    .workout-actions > button.workout-actions__text {
+        flex-basis: 100%;
+        align-self: flex-start;
+        text-align: left;
+        padding-left: 0;
+    }
+
+    .workout-card__action {
+        width: auto;
+    }
+}

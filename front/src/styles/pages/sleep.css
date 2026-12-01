@@ -1,0 +1,150 @@
+/* Dev 2 · S2. Все цвета, интервалы, скругления и размеры текста — из tokens.css. */
+.sleep-page {
+  min-height: 100vh;
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+
+.sleep-container {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.sleep-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  margin-bottom: var(--space-5);
+}
+
+.sleep-topbar__brand {
+  color: var(--color-secondary);
+  font-size: var(--text-body);
+}
+
+.sleep-topbar__demo {
+  color: var(--color-text);
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.sleep-intro { margin-bottom: var(--space-3); }
+.sleep-intro h1 { margin-bottom: var(--space-3); }
+.sleep-subtitle { color: var(--color-text-muted); font-size: var(--text-caption); }
+
+.sleep-main form { display: flex; flex-direction: column; gap: var(--space-3); }
+.sleep-main .glass-card { padding: var(--space-4); }
+.sleep-label { display: block; font-size: var(--text-caption); color: var(--color-text-muted); }
+
+.sleep-date-card__control {
+  position: relative;
+  margin-top: var(--space-1);
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+}
+.sleep-date-card__shown { color: var(--color-text); }
+.sleep-date-card__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  color-scheme: dark;
+}
+.sleep-date-card__control:focus-within { outline: 2px solid var(--color-secondary); outline-offset: 2px; border-radius: var(--radius-control); }
+
+.sleep-times-card { display: flex; flex-direction: column; gap: var(--space-4); }
+.sleep-times-card__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 24px; }
+.sleep-times-card__label { color: var(--color-text-muted); font-size: var(--text-body); }
+.sleep-times-card__row { position: relative; }
+.sleep-times-card__shown { color: var(--color-text); font-weight: 600; margin-left: auto; }
+.sleep-times-card__input {
+  position: absolute;
+  right: 0;
+  width: 98px;
+  min-height: 44px;
+  opacity: 0;
+  cursor: pointer;
+  color-scheme: dark;
+}
+.sleep-times-card__row:focus-within { outline: 2px solid var(--color-secondary); outline-offset: 2px; border-radius: var(--radius-control); }
+
+.sleep-duration-card__heading { color: var(--color-secondary); font-size: var(--text-caption); font-weight: 400; }
+.sleep-duration-card__value {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--text-metric-large);
+  line-height: 1.25;
+  font-weight: 700;
+}
+.sleep-duration-card__detail { margin-top: var(--space-2); color: var(--color-text-muted); font-size: var(--text-caption); }
+
+.sleep-note-card textarea {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin-top: var(--space-1);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--color-text);
+  font: inherit;
+  resize: vertical;
+}
+.sleep-note-card textarea::placeholder { color: var(--color-text); opacity: 1; }
+
+.sleep-actions { display: grid; gap: var(--space-3); }
+.sleep-action { min-height: 52px; width: 100%; }
+.sleep-feedback:empty { display: none; }
+.sleep-feedback { display: grid; gap: var(--space-2); }
+.sleep-status { color: var(--color-danger); font-size: var(--text-caption); }
+.sleep-status:empty { display: none; }
+.sleep-edit-existing { justify-self: start; min-height: 44px; }
+.sleep-field-error { color: var(--color-danger); font-size: var(--text-caption); }
+.sleep-field-error:empty { display: none; }
+.sleep-main [aria-invalid="true"] { color: var(--color-danger); }
+.sleep-disclaimer { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-caption); line-height: 1.3; }
+
+/* HTML hidden должен преобладать над display у компонента. */
+.sleep-page [hidden] { display: none; }
+
+@media (min-width: 1024px) {
+  .sleep-page { display: flex; align-items: center; justify-content: center; padding: var(--space-6); }
+  .sleep-intro h1 { font-size: var(--text-h1-desktop); }
+  .sleep-duration-card__value { font-size: var(--text-metric-large-desktop); }
+}
+
+/* Dev 2: история под макетом S2. Не затрагиваем общие стили Dev 1. */
+.sleep-history { margin-top: var(--space-6); }
+.sleep-history__heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.sleep-history__heading-row h2 { font-size: var(--text-card-title); }
+.sleep-history__mode { font-size: var(--text-caption); color: var(--color-text-muted); }
+#sleep-history-list { display: grid; gap: var(--space-3); }
+.sleep-history__item,
+.sleep-history__empty,
+.sleep-history__skeleton { padding: var(--space-4); }
+.sleep-history__item { display: grid; gap: var(--space-2); }
+.sleep-history__item-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.sleep-history__item-date { font-weight: 600; }
+.sleep-history__item-duration { font-weight: 600; color: var(--color-secondary); }
+.sleep-history__item-time,
+.sleep-history__item-note,
+.sleep-history__empty p { color: var(--color-text-muted); font-size: var(--text-body); }
+.sleep-history__item-note { overflow-wrap: anywhere; white-space: pre-wrap; }
+.sleep-history__edit,
+.sleep-history__empty button,
+.sleep-history__retry { min-height: 44px; justify-self: start; }
+.sleep-history__empty { display: grid; justify-items: start; gap: var(--space-3); }
+.sleep-history__skeleton { display: grid; gap: var(--space-3); }
+.sleep-history__skeleton-line { height: 1.2em; border-radius: var(--radius-control); background: var(--color-surface-raised); }
+.sleep-history__skeleton-line--short { width: 55%; }
+.sleep-history__retry { margin-top: var(--space-3); }
