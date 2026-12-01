@@ -37,7 +37,25 @@ test('валидация подхода: тексты ошибок из ТЗ 11.
     const empty = validateSetInput({ reps: '', weight: '' });
     assert.equal(empty.valid, false);
     assert.equal(empty.fieldErrors.reps, 'Введи число повторений.');
-    assert.equal(empty.fieldErrors.weight, 'Введи вес.');
+    // пустой вес = 0 кг (упражнения с собственным весом), ошибка только по повторам
+    assert.equal(empty.fieldErrors.weight, undefined);
+    assert.equal(empty.weight, 0);
+});
+
+test('упражнения с собственным весом: пустой вес уходит как 0', () => {
+    const ok = validateSetInput({ reps: '10', weight: '' });
+    assert.equal(ok.valid, true);
+    assert.deepEqual({ reps: ok.reps, weight: ok.weight }, { reps: 10, weight: 0 });
+    assert.equal(validateSetInput({ reps: '10', weight: '   ' }).weight, 0);
+    assert.equal(validateSetInput({ reps: '10', weight: '0' }).weight, 0);
+});
+
+test('мусор в весе остаётся ошибкой с понятным текстом', () => {
+    for (const bad of ['восемь', '-5', '8,5,1', 'abc']) {
+        const result = validateSetInput({ reps: '10', weight: bad });
+        assert.equal(result.valid, false, bad);
+        assert.match(result.fieldErrors.weight, /Вес числом/);
+    }
 });
 
 test('валидация подхода: границы повторов и веса', () => {

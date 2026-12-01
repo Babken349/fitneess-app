@@ -42,6 +42,9 @@ export function parseDecimal(value) {
 
 /**
  * Проверяет ввод подхода: повторы целые, вес с запятой или точкой.
+ * Пустой вес = 0 кг: так вводятся упражнения с собственным весом (подтягивания, отжимания
+ * на брусьях, скручивания). Бэкенд принимает actual_weight >= 0 и требует поле всегда.
+ * Непустое значение, которое не число (буквы, минус), остаётся ошибкой.
  * @param {{reps: string|number, weight: string|number}} input
  * @param {typeof SET_LIMITS} limits
  * @returns {{valid: boolean, fieldErrors: Record<string, string>, reps: number|null, weight: number|null}}
@@ -49,7 +52,8 @@ export function parseDecimal(value) {
 export function validateSetInput({ reps, weight }, limits = SET_LIMITS) {
     const fieldErrors = {};
     const parsedReps = parseInteger(reps);
-    const parsedWeight = parseDecimal(weight);
+    const weightBlank = String(weight ?? '').trim() === '';
+    const parsedWeight = weightBlank ? 0 : parseDecimal(weight);
 
     if (parsedReps === null) {
         fieldErrors.reps = 'Введи число повторений.';
@@ -58,7 +62,7 @@ export function validateSetInput({ reps, weight }, limits = SET_LIMITS) {
     }
 
     if (parsedWeight === null) {
-        fieldErrors.weight = 'Введи вес.';
+        fieldErrors.weight = 'Вес числом, например 8,5. Для упражнений с собственным весом оставь поле пустым.';
     } else if (parsedWeight < limits.weightMin || parsedWeight > limits.weightMax) {
         fieldErrors.weight = `Вес от ${limits.weightMin} до ${limits.weightMax} кг.`;
     }

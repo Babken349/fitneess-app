@@ -509,6 +509,8 @@ function createInput({ id, label, value, kind, setNumber }) {
         input.type = 'text';
         input.inputMode = 'decimal';
         input.autocomplete = 'off';
+        // Пустое поле = 0 кг (собственный вес): подтягивания, брусья, скручивания.
+        input.placeholder = '0';
     }
     cell.appendChild(input);
     return { cell, input };
@@ -549,7 +551,7 @@ function createRow(row, exercise, sets) {
         });
         const weight = createInput({
             id: `set-weight-${row.setNumber}`,
-            label: 'Вес в килограммах',
+            label: 'Вес в килограммах, пусто означает собственный вес',
             value: draft?.weight ?? suggested.weight,
             kind: 'weight',
             setNumber: row.setNumber,
