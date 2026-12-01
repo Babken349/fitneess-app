@@ -1,0 +1,162 @@
+=== 1. ПУТИ (openapi)
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/usr/lib/python3.11/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+=== 2. CORS и config
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    DATABASE_URL: str
+    SECRET_KEY: str
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 7
+
+    YOOKASSA_SHOP_ID: str = ""
+    YOOKASSA_SECRET_KEY: str = ""
+    YOOKASSA_RETURN_URL: str = "http://localhost:8000/"
+
+    RESEND_API_KEY: str
+    EMAIL_FROM: str
+    FRONTEND_URL: str
+
+    CORS_ORIGINS: str = "http://localhost:3000"
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+
+
+settings = Settings()1-from fastapi import FastAPI, Request
+2:from fastapi.middleware.cors import CORSMiddleware
+3-from fastapi.responses import JSONResponse
+4-
+5-from app.core.config import settings
+--
+63-
+64:# CORS: разрешаем браузерному фронтенду ходить в API
+65-app.add_middleware(
+66:    CORSMiddleware,
+67:    allow_origins=settings.cors_origins_list,
+68-    allow_credentials=False,
+69-    allow_methods=["*"],
+70-    allow_headers=["*"],
+
+=== 3. ПРЕФИКСЫ РОУТЕРОВ
+92:    prefix="/api/v1/auth",
+98:    prefix="/api/v1/users",
+106:    prefix="/api/v1/email-verification",
+112:    prefix="/api/v1/password-reset",
+120:        prefix="/api/v1/dev",
+128:    prefix="/api/v1/exercises",
+135:    prefix="/api/v1",
+142:    prefix="/api/v1",
+149:    prefix="/api/v1",
+156:    prefix="/api/v1/workout-sessions",
+163:    prefix="/api/v1",
+170:    prefix="/api/v1",
+179:    prefix="/api/v1/body",
+185:    prefix="/api/v1/body",
+191:    prefix="/api/v1/body",
+199:    prefix="/api/v1/supplements",
+206:    prefix="/api/v1",
+213:    prefix="/api/v1",
+220:    prefix="/api/v1",
+228:    prefix="/api/v1/achievements",
+234:    prefix="/api/v1/user-achievements",
+240:    prefix="/api/v1/friendship",
+248:    prefix="/api/v1/calendar",
+256:    prefix="/api/v1/payment",
+264:    prefix="/api/v1/study-states",
+270:    prefix="/api/v1/study-test-results",
+278:    prefix="/api/v1/sleep",
+284:    prefix="/api/v1/research/analytics",
+
+=== 5. JWT и логин
+app/auth/security.py:10:def create_access_token(*, user_id: int, role: str) -> str:
+app/auth/security.py:15:    payload = {
+app/auth/security.py:16:        "sub": str(user_id),
+app/auth/security.py:17:        "type": "access",
+app/auth/security.py:18:        "role": role,
+app/auth/security.py:22:    return jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
+app/auth/security.py:25:def create_refresh_token(*, user_id: int) -> tuple[str, str, datetime]:
+app/auth/security.py:33:    payload = {
+app/auth/security.py:34:        "sub": str(user_id),
+app/auth/security.py:35:        "type": "refresh",
+app/auth/security.py:40:    token = jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
+app/auth/security.py:47:        payload = jwt.decode(
+app/auth/security.py:51:            options={"require": ["exp", "sub"]},
+app/auth/security.py:53:        return payload
+app/services/auth.py:30:    access_token = create_access_token(user_id=user.id, role=user.role)
+app/services/auth.py:51:    payload = decode_token(token_data.refresh_token)
+app/services/auth.py:52:    if payload.get("type") != "refresh":
+app/services/auth.py:55:    user_id = payload.get("sub")
+app/services/auth.py:56:    jti = payload.get("jti")
+app/services/auth.py:96:    access_token = create_access_token(user_id=user.id, role=user.role)
+app/services/auth.py:116:    payload = decode_token(token.refresh_token)
+app/services/auth.py:117:    if payload.get("type") != "refresh":
+app/services/auth.py:120:    jti = payload.get("jti")
+
+=== РЕАЛЬНЫЙ ТОКЕН (только claims) и профиль
+ключи ответа логина:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.11/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 2 column 1 (char 1)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.11/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 2 column 1 (char 1)
+claims access-токена:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+профиль /users/me:
+
