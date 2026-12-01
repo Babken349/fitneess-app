@@ -16,6 +16,8 @@ import {
     suggestValues,
     summaryCounts,
     validateSetInput,
+    normalizeExerciseName,
+    findExerciseByName,
 } from '../src/js/pages/workout-utils.js';
 
 test('вес принимает запятую и точку, на сервер уходит число', () => {
@@ -201,4 +203,21 @@ test('склонения в итоге тренировки', () => {
     assert.equal(pluralize(3, ['подход', 'подхода', 'подходов']), 'подхода');
     assert.equal(pluralize(11, ['подход', 'подхода', 'подходов']), 'подходов');
     assert.equal(summaryCounts({ exercises: 2, sets: 5 }), '2 упражнения · 5 подходов');
+});
+
+test('название своего упражнения: пробелы схлопываются, длина 1–100', () => {
+    assert.deepEqual(normalizeExerciseName('  Планка   на  локтях '), { name: 'Планка на локтях', error: '' });
+    assert.equal(normalizeExerciseName('   ').error, 'Введи название упражнения.');
+    assert.equal(normalizeExerciseName(null).error, 'Введи название упражнения.');
+    assert.equal(normalizeExerciseName('я'.repeat(101)).error, 'Название не длиннее 100 символов.');
+    assert.equal(normalizeExerciseName('я'.repeat(100)).error, '');
+});
+
+test('поиск упражнения по названию без учёта регистра и пробелов', () => {
+    const list = [{ id: 1, name: 'Подтягивания' }, { id: 2, name: 'Планка' }];
+    assert.equal(findExerciseByName(list, '  подтягивания ').id, 1);
+    assert.equal(findExerciseByName(list, 'ПЛАНКА').id, 2);
+    assert.equal(findExerciseByName(list, 'Планка на локтях'), null);
+    assert.equal(findExerciseByName(list, ''), null);
+    assert.equal(findExerciseByName(undefined, 'Планка'), null);
 });

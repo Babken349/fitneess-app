@@ -5,7 +5,7 @@ import { mountShell } from '../components/shell.js';
 import { mountChrome } from '../components/chrome.js';
 import { renderSkeleton, renderEmpty, renderError } from '../components/state.js';
 import { showToast } from '../components/toast.js';
-import { createLineChart } from '../components/chart-defaults.js';
+import { createLineChart, updateLineChart } from '../components/chart-defaults.js';
 import { getLastSleep } from '../api/stats.js';
 import { formatDayMonth, formatKg } from '../utils/format.js';
 import {
@@ -68,6 +68,7 @@ function selectTab(name, { focus = false } = {}) {
         $(`panel-${key}`).hidden = !selected;
         if (selected && focus) tab.focus();
     }
+    if (name === 'weight') state.chart?.resize();
 }
 
 function wireTabs() {
@@ -107,10 +108,24 @@ function buildWeekTable(series) {
     return table;
 }
 
+let chartRenderId = 0;
+
 async function renderChart() {
     const series = weeklySeries(state.weights);
     $('chart-caption').textContent = rangeCaption(series, { demo: config.DEMO_MODE });
     const wrap = $('chart-wrap');
+    const renderId = ++chartRenderId;
+
+    // График уже нарисован: обновляем данные на месте, без пересоздания.
+    if (state.chart && wrap.contains(state.chart.canvas)) {
+        state.chart.canvas.setAttribute('aria-label', seriesSummary(series));
+        updateLineChart(state.chart, series);
+        return;
+    }
+
+    // Старый график уничтожаем, пока его холст ещё на странице, и только потом чистим контейнер.
+    state.chart?.destroy();
+    state.chart = null;
     wrap.replaceChildren();
     wrap.classList.add('progress-chart__wrap--canvas');
     const canvas = make('canvas');
@@ -118,8 +133,13 @@ async function renderChart() {
     canvas.setAttribute('aria-label', seriesSummary(series));
     wrap.append(canvas);
     try {
-        state.chart?.destroy();
-        state.chart = await createLineChart(canvas, series);
+        const chart = await createLineChart(canvas, series);
+        if (renderId !== chartRenderId) {
+            // Пока график создавался, запрошена новая отрисовка: этот результат устарел.
+            chart.destroy();
+            return;
+        }
+        state.chart = chart;
     } catch {
         // Chart.js ещё не положен в vendor/ или не загрузился: показываем текстовую таблицу.
         state.chart = null;

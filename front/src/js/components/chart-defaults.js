@@ -138,6 +138,24 @@ export async function createLineChart(
 }
 
 /**
+ * Обновляет уже нарисованный линейный график новыми данными без пересоздания.
+ * Пересоздание (destroy и new Chart на новом холсте) на странице прогресса приводило к пустому
+ * графику после второго добавления веса.
+ * @param {object} chart - экземпляр Chart.js из createLineChart
+ * @param {{labels: string[], values: (number|null)[], tooltips?: string[], yMin: number|null, yMax: number|null, step: number}} series
+ */
+export function updateLineChart(chart, { labels, values, tooltips = [], yMin, yMax, step }) {
+    chart.data.labels = labels;
+    chart.data.datasets[0].data = values;
+    const y = chart.options.scales.y;
+    y.min = yMin ?? undefined;
+    y.max = yMax ?? undefined;
+    y.ticks.stepSize = step;
+    chart.options.plugins.tooltip.callbacks.label = (item) => tooltips[item.dataIndex] ?? '';
+    chart.update();
+}
+
+/**
  * Столбцы (активность, сон). Цвет по смыслу: 'accent' для активности, 'secondary' для сна.
  * @param {HTMLCanvasElement} canvas
  * @param {{labels: string[], values: (number|null)[], tooltips: string[], yMax: number, step: number, color: 'accent'|'secondary', labelEvery?: number}} series

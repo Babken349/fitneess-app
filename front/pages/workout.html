@@ -198,6 +198,10 @@
                                         <tbody id="sets-body"></tbody>
                                     </table>
 
+                                    <p class="workout-exercise__target">
+                                        Подтягивания, брусья, скручивания и другие упражнения с собственным весом: оставь вес пустым, запишется 0 кг.
+                                    </p>
+
                                     <p
                                         id="set-reps-error"
                                         class="workout-field-error"
@@ -286,6 +290,33 @@
                                         type="button"
                                     >
                                         Добавить упражнение
+                                    </button>
+
+                                    <div class="field">
+                                        <label class="field__label" for="free-custom-name"
+                                            >Или введи своё название</label
+                                        >
+                                        <input
+                                            id="free-custom-name"
+                                            class="field__input"
+                                            type="text"
+                                            maxlength="100"
+                                            autocomplete="off"
+                                            placeholder="Например, Планка"
+                                            aria-describedby="free-custom-error"
+                                        />
+                                        <p
+                                            id="free-custom-error"
+                                            class="workout-field-error"
+                                            aria-live="polite"
+                                        ></p>
+                                    </div>
+                                    <button
+                                        id="free-custom-button"
+                                        class="btn--secondary workout-card__action"
+                                        type="button"
+                                    >
+                                        Добавить своё упражнение
                                     </button>
                                 </section>
                             </div>

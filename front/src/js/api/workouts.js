@@ -182,6 +182,31 @@ export async function getExercises({ skip = 0, limit = 50 } = {}) {
 }
 
 /**
+ * Поиск упражнений по названию: GET /api/v1/exercises/search/name?name=...
+ * @param {string} name
+ * @param {{limit?: number}} input
+ * @returns {Promise<Array<object>>}
+ */
+export async function searchExercises(name, { limit = 20 } = {}) {
+    if (config.USE_MOCKS) return mock.searchExercises(name, { limit });
+    return api.get(withQuery(`${EXERCISES}/search/name`, { name, skip: 0, limit }));
+}
+
+/**
+ * Создаёт упражнение в справочнике: POST /api/v1/exercises { name }.
+ * На стороне бэкенда это пока доступно только администратору (require_admin),
+ * остальные получают 403.
+ * @param {{name: string}} input
+ * @returns {Promise<object>}
+ */
+export async function createExercise({ name }) {
+    if (config.USE_MOCKS) return mock.createExercise({ name });
+    const created = await api.post(EXERCISES, { name });
+    exerciseCache.set(String(created.id), created);
+    return created;
+}
+
+/**
  * Название упражнения с кэшем. Если упражнения нет, страница показывает
  * «Упражнение №id» (ТЗ 11.2), поэтому ошибку здесь гасим осознанно.
  * @param {number} exerciseId

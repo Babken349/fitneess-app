@@ -266,6 +266,23 @@ export async function getExercises({ skip = 0, limit = 50 } = {}) {
     return EXERCISES.slice(skip, skip + limit).map((item) => ({ ...item }));
 }
 
+/** @returns {Promise<Array<object>>} */
+export async function searchExercises(name, { limit = 20 } = {}) {
+    failIf('load');
+    const key = String(name ?? '').trim().toLowerCase();
+    return EXERCISES.filter((item) => item.name.toLowerCase().includes(key))
+        .slice(0, limit)
+        .map((item) => ({ ...item }));
+}
+
+/** @returns {Promise<object>} */
+export async function createExercise({ name }) {
+    failIf('load');
+    const created = { id: Math.max(...EXERCISES.map((item) => item.id)) + 1, name };
+    EXERCISES.push(created);
+    return { ...created };
+}
+
 /** @returns {Promise<object>} */
 export async function getExercise(exerciseId) {
     const exercise = EXERCISES.find((item) => item.id === Number(exerciseId));

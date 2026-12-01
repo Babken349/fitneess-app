@@ -28,6 +28,7 @@ const study = await import('../src/js/api/study.js');
 const tests = await import('../src/js/api/tests.js');
 const stats = await import('../src/js/api/stats.js');
 const research = await import('../src/js/api/research.js');
+const workoutsApi = await import('../src/js/api/workouts.js');
 const { validateTestInput } = await import('../src/js/pages/tests-utils.js');
 
 test('по умолчанию включён реальный режим', () => {
@@ -150,4 +151,18 @@ test('research: роль из токена приводится к нижнем�
   const payload = Buffer.from(JSON.stringify({ role: 'Researcher' })).toString('base64url');
   store.set('vyra.access', `h.${payload}.s`);
   assert.equal(research.getRole(), 'researcher');
+});
+
+test('workouts: своё упражнение создаётся POST /api/v1/exercises { name }', async () => {
+  reset({ 'POST /api/v1/exercises': { id: 55, name: 'Планка', is_archived: false } });
+  const created = await workoutsApi.createExercise({ name: 'Планка' });
+  assert.deepEqual(calls[0].body, { name: 'Планка' });
+  assert.equal(created.id, 55);
+});
+
+test('workouts: поиск по названию GET /api/v1/exercises/search/name', async () => {
+  reset({ 'GET /api/v1/exercises/search/name': [{ id: 1, name: 'Планка' }] });
+  const found = await workoutsApi.searchExercises('Планка');
+  assert.equal(calls[0].search, '?name=%D0%9F%D0%BB%D0%B0%D0%BD%D0%BA%D0%B0&skip=0&limit=20');
+  assert.equal(found[0].id, 1);
 });

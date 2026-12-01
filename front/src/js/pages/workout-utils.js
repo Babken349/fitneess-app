@@ -75,6 +75,38 @@ export function validateSetInput({ reps, weight }, limits = SET_LIMITS) {
     };
 }
 
+/** Максимальная длина названия: ExerciseCreate.name, 1–100 символов. */
+export const EXERCISE_NAME_MAX = 100;
+
+/**
+ * Проверяет название своего упражнения: лишние пробелы схлопываются, длина 1–100.
+ * @param {string|null|undefined} raw
+ * @returns {{name: string, error: string}}
+ */
+export function normalizeExerciseName(raw) {
+    const name = String(raw ?? '').replace(/\s+/g, ' ').trim();
+    if (!name) return { name, error: 'Введи название упражнения.' };
+    if (name.length > EXERCISE_NAME_MAX)
+        return { name, error: `Название не длиннее ${EXERCISE_NAME_MAX} символов.` };
+    return { name, error: '' };
+}
+
+/**
+ * Ищет упражнение с таким же названием без учёта регистра и лишних пробелов.
+ * @param {Array<{id: number, name: string}>} list
+ * @param {string} name
+ * @returns {{id: number, name: string}|null}
+ */
+export function findExerciseByName(list, name) {
+    const key = String(name ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (!key) return null;
+    return (
+        (list ?? []).find(
+            (item) => String(item?.name ?? '').replace(/\s+/g, ' ').trim().toLowerCase() === key
+        ) ?? null
+    );
+}
+
 /**
  * Номер упражнения в виде «02».
  * @param {number} order

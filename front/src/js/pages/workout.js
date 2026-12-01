@@ -21,6 +21,8 @@ import {
     exerciseStatus,
     exerciseTargetText,
     findCurrentIndex,
+    findExerciseByName,
+    normalizeExerciseName,
     parseServerDateTime,
     pluralize,
     progressText,
@@ -66,6 +68,9 @@ const refs = {
     freeAdd: document.getElementById('free-add'),
     freeExercise: document.getElementById('free-exercise'),
     freeAddButton: document.getElementById('free-add-button'),
+    freeCustomName: document.getElementById('free-custom-name'),
+    freeCustomButton: document.getElementById('free-custom-button'),
+    freeCustomError: document.getElementById('free-custom-error'),
     dayList: document.getElementById('day-list'),
     summarySubtitle: document.getElementById('summary-subtitle'),
     summaryExercises: document.getElementById('summary-exercises'),
@@ -162,6 +167,7 @@ function setBusy(value) {
     refs.nextExercise.disabled = value;
     refs.finishYes.disabled = value;
     refs.freeAddButton.disabled = value;
+    refs.freeCustomButton.disabled = value;
     for (const button of refs.setsBody.querySelectorAll('button')) button.disabled = value;
 }
 
@@ -878,12 +884,73 @@ async function fillFreeExercises() {
 }
 
 async function addFreeExercise() {
+    await addExerciseToWorkout(Number(refs.freeExercise.value));
+}
+
+/** Добавляет в выпадающий список упражнение, которого там ещё нет. */
+function ensureExerciseOption(exercise) {
+    const value = String(exercise.id);
+    if (![...refs.freeExercise.options].some((option) => option.value === value)) {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = exercise.name;
+        refs.freeExercise.appendChild(option);
+    }
+    refs.freeExercise.value = value;
+}
+
+/**
+ * Своё упражнение: введённое название ищем среди имеющихся (без учёта регистра),
+ * иначе создаём в справочнике (POST /api/v1/exercises) и добавляем в тренировку.
+ */
+async function addCustomExercise() {
     if (state.busy) return;
-    const exerciseId = Number(refs.freeExercise.value);
-    if (!exerciseId) return;
+    const { name, error } = normalizeExerciseName(refs.freeCustomName.value);
+    refs.freeCustomError.textContent = error;
+    if (error) {
+        refs.freeCustomName.focus();
+        return;
+    }
+    setBusy(true);
+    setStatus('Добавляем упражнение…');
+    let exercise = null;
+    try {
+        const options = [...refs.freeExercise.options].map((option) => ({
+            id: Number(option.value),
+            name: option.textContent,
+        }));
+        exercise = findExerciseByName(options, name);
+        if (!exercise) {
+            exercise = findExerciseByName(await workouts.searchExercises(name), name);
+        }
+        if (!exercise) exercise = await workouts.createExercise({ name });
+    } catch (err) {
+        refs.freeCustomError.textContent =
+            err?.status === 403
+                ? 'Создавать новые упражнения может только администратор. Выбери упражнение из списка.'
+                : err?.status === 409
+                  ? 'Упражнение с таким названием уже есть (возможно, в архиве).'
+                  : apiMessage(err);
+        setStatus('');
+        setBusy(false);
+        return;
+    }
+    setBusy(false);
+    ensureExerciseOption(exercise);
+    const added = await addExerciseToWorkout(Number(exercise.id));
+    if (added) {
+        refs.freeCustomName.value = '';
+        refs.freeCustomError.textContent = '';
+    }
+}
+
+/** Добавляет упражнение в текущую тренировку. Возвращает true, если добавлено. */
+async function addExerciseToWorkout(exerciseId) {
+    if (state.busy) return false;
+    if (!exerciseId) return false;
     if (state.plan.some((item) => item.exerciseId === exerciseId)) {
         setStatus('Это упражнение уже в тренировке.', 'error');
-        return;
+        return false;
     }
     setBusy(true);
     setStatus('Добавляем упражнение…');
@@ -907,8 +974,10 @@ async function addFreeExercise() {
         state.setsByExercise.set(exerciseId, []);
         state.currentIndex = state.plan.length - 1;
         setStatus('Упражнение добавлено');
+        return true;
     } catch (error) {
         setStatus(apiMessage(error), 'error');
+        return false;
     } finally {
         setBusy(false);
         renderActiveView();
@@ -986,6 +1055,16 @@ function bindEvents() {
     refs.markSet.addEventListener('click', () => void markSet());
     refs.nextExercise.addEventListener('click', () => void goToNextExercise());
     refs.freeAddButton.addEventListener('click', () => void addFreeExercise());
+    refs.freeCustomButton.addEventListener('click', () => void addCustomExercise());
+    refs.freeCustomName.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            void addCustomExercise();
+        }
+    });
+    refs.freeCustomName.addEventListener('input', () => {
+        refs.freeCustomError.textContent = '';
+    });
     refs.finishWorkout.addEventListener('click', () => {
         refs.finishConfirm.hidden = false;
         refs.finishYes.focus();
